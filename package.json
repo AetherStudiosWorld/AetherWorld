@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "assets": "bun scripts/banner.ts && bun scripts/stack.ts",
+    "assets": "bun scripts/banner.ts && bun scripts/stack.ts && bun scripts/code.ts",
     "stats": "bun scripts/stats.ts",
     "check": "bun check"
   },

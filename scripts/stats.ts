@@ -78,7 +78,7 @@ function card(p: Palette, title: string, body: string) {
   @keyframes grow { from { transform: scaleX(0); } }
 </style>
 <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="${p.background}" stroke="${p.border}"/>
-<text x="${PAD}" y="${PAD + 18}" font-family="${FONTS.serif}" font-size="20" fill="${p.text}">${escapeXml(title)}</text>
+<text x="${W / 2}" y="${PAD + 18}" font-family="${FONTS.serif}" font-size="20" fill="${p.text}" text-anchor="middle">${escapeXml(title)}</text>
 ${body}
 </svg>`;
 }
@@ -142,7 +142,9 @@ function languagesCard(p: Palette, user: User) {
     .map(([name, size], i) => {
       const percent = `${((size / sum) * 100).toFixed(1)}%`;
       assertFits(name, 18 + textWidth(name, 14) + 12 + textWidth(percent, 13), columnW - 16);
-      const lx = PAD + (i % 2) * columnW;
+      // an odd one out on the last row sits in the middle instead of on the left
+      const alone = i === top.length - 1 && i % 2 === 0;
+      const lx = alone ? PAD + columnW / 2 : PAD + (i % 2) * columnW;
       const ly = 112 + Math.floor(i / 2) * 28;
       return `<g class="row" style="animation-delay:${200 + i * 90}ms" transform="translate(${lx} ${ly})">
 <circle cx="5" cy="-5" r="5" fill="${p.series[i]}"/>

@@ -79,12 +79,12 @@ const LANGUAGES: Language[] = [
 ];
 
 // ---------- Layout (px) ----------
+// Everything is centred: the logo and title on top, then each section's label
+// with its chips in balanced, centred rows below.
 const W = 880;
+const CX = W / 2;
 const PAD = 32;
-const LABEL_W = 132;
-const CHIPS_X = PAD + LABEL_W;
-const CHIPS_W = W - CHIPS_X - PAD;
-const HEADER_H = 104;
+const CHIPS_W = W - 2 * PAD;
 const LOGO = 36;
 const CHIP_H = 30;
 const CHIP_PAD = 12;
@@ -93,7 +93,11 @@ const ICON_GAP = 7;
 const FONT_SIZE = 12.5;
 const GAP_X = 7;
 const GAP_Y = 8;
-const SECTION_GAP = 18;
+const LABEL_H = 24;
+const SECTION_GAP = 22;
+/** Baselines of the header lines, and where the first section starts */
+const HEADER = { name: PAD + LOGO + 34, tagline: PAD + LOGO + 56, count: PAD + LOGO + 78, divider: PAD + LOGO + 96 };
+const SECTIONS_TOP = HEADER.divider + SECTION_GAP;
 
 const chipWidth = (tech: Tech) => Math.ceil(CHIP_PAD + ICON + ICON_GAP + textWidth(tech.name, FONT_SIZE) + CHIP_PAD);
 
@@ -137,19 +141,20 @@ interface Placed {
 function layout(language: Language) {
   const chips: Placed[] = [];
   const labels: { title: string; y: number }[] = [];
-  let y = HEADER_H;
+  let y = SECTIONS_TOP;
   for (const section of language.sections) {
-    assertFits(section.title, textWidth(section.title.toUpperCase(), 11) + 1.6 * section.title.length, LABEL_W - 12);
     labels.push({ title: section.title, y });
+    y += LABEL_H;
     const widths = section.items.map((tech) => {
       const w = chipWidth(tech);
       assertFits(tech.name, w, CHIPS_W);
       return w;
     });
     for (const row of balancedRows(widths)) {
-      let x = 0;
+      const rowWidth = row.reduce((sum, i) => sum + widths[i]!, 0) + GAP_X * (row.length - 1);
+      let x = CX - rowWidth / 2;
       for (const i of row) {
-        chips.push({ tech: section.items[i]!, x: CHIPS_X + x, y, w: widths[i]! });
+        chips.push({ tech: section.items[i]!, x: round(x), y, w: widths[i]! });
         x += widths[i]! + GAP_X;
       }
       y += CHIP_H + GAP_Y;
@@ -186,18 +191,14 @@ function card(language: Language, mode: Mode, icons: Map<string, Icon>) {
   const { chips, labels, height } = layout(language);
   const logo = icons.get(language.icon)!;
   const count = language.sections.reduce((n, s) => n + s.items.length, 0);
-  const countLabel = `${count} frameworks & tools`;
-  const titleX = PAD + LOGO + 16;
-  assertFits(
-    `${language.name} header`,
-    Math.max(textWidth(language.name, 26, "serif"), textWidth(language.tagline, 13)) + textWidth(countLabel, 12) + 24,
-    W - titleX - PAD,
-  );
+  const countLabel = `${count} FRAMEWORKS & TOOLS`;
+  assertFits(language.name, textWidth(language.name, 28, "serif"), CHIPS_W);
+  assertFits(language.tagline, textWidth(language.tagline, 14), CHIPS_W);
 
   const sectionLabels = labels
     .map(
       (l, i) => `${i ? `<line x1="${PAD}" x2="${W - PAD}" y1="${l.y - SECTION_GAP / 2}" y2="${l.y - SECTION_GAP / 2}" stroke="${p.border}"/>` : ""}
-<text x="${PAD}" y="${l.y + CHIP_H / 2 + 4}" font-family="${FONTS.sans}" font-size="11" font-weight="600" letter-spacing="1.6" fill="${p.faint}">${escapeXml(l.title.toUpperCase())}</text>`,
+<text x="${CX}" y="${l.y + 12}" font-family="${FONTS.sans}" font-size="11" font-weight="600" letter-spacing="1.6" fill="${p.faint}" text-anchor="middle">${escapeXml(l.title.toUpperCase())}</text>`,
     )
     .join("\n");
 
@@ -219,11 +220,13 @@ function card(language: Language, mode: Mode, icons: Map<string, Icon>) {
   @keyframes rise { from { opacity: 0; transform: translateY(5px); } }
 </style>
 <rect x="0.5" y="0.5" width="${W - 1}" height="${height - 1}" rx="18" fill="${p.background}" stroke="${p.border}"/>
-<path transform="translate(${PAD} ${PAD}) scale(${round(LOGO / 24)})" d="${logo.path}" fill="${brandTone(logo.color, mode)}"/>
-<text x="${titleX}" y="${PAD + 21}" font-family="${FONTS.serif}" font-size="26" fill="${p.text}">${language.name}</text>
-<text x="${titleX}" y="${PAD + 42}" font-family="${FONTS.sans}" font-size="13" fill="${p.muted}">${escapeXml(language.tagline)}</text>
-<text x="${W - PAD}" y="${PAD + 21}" font-family="${FONTS.sans}" font-size="12" fill="${p.faint}" text-anchor="end">${escapeXml(countLabel)}</text>
-<line x1="${PAD}" x2="${W - PAD}" y1="${HEADER_H - SECTION_GAP / 2 - 4}" y2="${HEADER_H - SECTION_GAP / 2 - 4}" stroke="${p.border}"/>
+<path transform="translate(${CX - LOGO / 2} ${PAD}) scale(${round(LOGO / 24)})" d="${logo.path}" fill="${brandTone(logo.color, mode)}"/>
+<g text-anchor="middle">
+  <text x="${CX}" y="${HEADER.name}" font-family="${FONTS.serif}" font-size="28" fill="${p.text}">${language.name}</text>
+  <text x="${CX}" y="${HEADER.tagline}" font-family="${FONTS.sans}" font-size="14" fill="${p.muted}">${escapeXml(language.tagline)}</text>
+  <text x="${CX}" y="${HEADER.count}" font-family="${FONTS.sans}" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="${p.accent}">${escapeXml(countLabel)}</text>
+</g>
+<line x1="${PAD}" x2="${W - PAD}" y1="${HEADER.divider}" y2="${HEADER.divider}" stroke="${p.border}"/>
 ${sectionLabels}
 ${chipMarkup}
 </svg>`;

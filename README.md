@@ -13,32 +13,23 @@
 
 </div>
 
+<div align="center">
+
 ## About me
 
-I'm a TypeScript developer who loves turning ideas into apps that feel calm, fast and well made, on the web, on phones, on the desktop and on the server. When I'm not writing TypeScript or JavaScript, I'm writing Kotlin.
+I build calm, fast and well-made apps with TypeScript<br>
+for the web, phones, the desktop and the server, and I write Kotlin too.
 
-```ts
-type Platform = "web" | "mobile" | "desktop" | "server";
+<br>
 
-interface Developer {
-  name: string;
-  loves: readonly string[];
-  builds: Record<Platform, readonly string[]>;
-  motto: string;
-}
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg">
+  <img src="assets/about-light.svg" alt="me.ts: a TypeScript object describing me. Loves TypeScript, JavaScript and Kotlin; builds for web (Angular, React, Next.js, Vue, Svelte), mobile (React Native, Expo, Jetpack Compose), desktop (Electron, Tauri) and server (Node.js, NestJS, Express, Ktor). Motto: make it work, then make it beautiful." width="563">
+</picture>
 
-export const me = {
-  name: "Veyro-Studios",
-  loves: ["TypeScript", "JavaScript", "Kotlin"],
-  builds: {
-    web: ["Angular", "React", "Next.js", "Vue", "Svelte"],
-    mobile: ["React Native", "Expo", "Jetpack Compose"],
-    desktop: ["Electron", "Tauri"],
-    server: ["Node.js", "NestJS", "Express", "Ktor"],
-  },
-  motto: "Make it work, then make it beautiful.",
-} as const satisfies Developer;
-```
+</div>
+
+<div align="center">
 
 ## Languages & frameworks
 
@@ -57,21 +48,29 @@ export const me = {
   <img src="assets/stack-kotlin-light.svg" alt="Kotlin: Android, Jetpack Compose, Android Studio, Firebase, Kotlin Multiplatform, Compose Multiplatform, Ktor, Spring Boot, Gradle, IntelliJ IDEA, JUnit 5, SQLite" width="100%">
 </picture>
 
+</div>
+
+<div align="center">
+
 ## Featured project
 
 <a href="https://github.com/Veyro-Studios-World/Snow-Falling">
   <img src="https://raw.githubusercontent.com/Veyro-Studios-World/Snow-Falling/main/.github/assets/banner.svg" alt="Winter Night" width="100%">
 </a>
 
-**[Winter Night](https://github.com/Veyro-Studios-World/Snow-Falling)** brings the seasons to your desktop. Snow settles on your windows and flies off when you shake them, and you can roll snowballs into a snowman. Built with TypeScript, Bun and Electron for Fedora and Windows.
+**[Winter Night](https://github.com/Veyro-Studios-World/Snow-Falling)** brings the seasons to your desktop.<br>
+Snow settles on your windows, and you can roll snowballs into a snowman.<br>
+<sub>TypeScript · Bun · Electron · Fedora & Windows</sub>
 
 <a href="https://github.com/Veyro-Studios-World/Snow-Falling/releases/latest"><img src="https://img.shields.io/github/v/release/Veyro-Studios-World/Snow-Falling?label=release&color=c96442&style=flat" alt="Latest release"></a>
 <a href="https://github.com/Veyro-Studios-World/Snow-Falling/stargazers"><img src="https://img.shields.io/github/stars/Veyro-Studios-World/Snow-Falling?label=stars&color=d4a27f&style=flat" alt="Stars"></a>
 <a href="https://github.com/Veyro-Studios-World/Snow-Falling/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-8b8778?style=flat" alt="MIT license"></a>
 
-## GitHub activity
+</div>
 
 <div align="center">
+
+## GitHub activity
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Veyro-Studios-World/Veyro-Studios-World/output/stats-dark.svg">
@@ -97,7 +96,7 @@ export const me = {
 ---
 
 <div align="center">
-<sub>The banner, stack and stats cards are drawn by the TypeScript scripts in this repo, and refreshed daily by GitHub Actions.</sub>
+<sub>Every card here is drawn by the TypeScript scripts in this repo<br>and refreshed daily by GitHub Actions.</sub>
 <br><br>
 <b>Thanks for stopping by.</b>
 </div>
