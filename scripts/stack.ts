@@ -99,7 +99,13 @@ const SECTION_GAP = 22;
 const HEADER = { name: PAD + LOGO + 34, tagline: PAD + LOGO + 56, count: PAD + LOGO + 78, divider: PAD + LOGO + 96 };
 const SECTIONS_TOP = HEADER.divider + SECTION_GAP;
 
-const chipWidth = (tech: Tech) => Math.ceil(CHIP_PAD + ICON + ICON_GAP + textWidth(tech.name, FONT_SIZE) + CHIP_PAD);
+/**
+ * Room for a chip's label. Real fonts (Segoe UI, DejaVu, Noto, Cantarell…) measured about
+ * 10% narrower than the safe estimate, so chips use 92% of it: snug, but never too tight.
+ * The label is centred in this room, so whatever the font, it sits evenly in the chip.
+ */
+const labelWidth = (tech: Tech) => textWidth(tech.name, FONT_SIZE) * 0.92;
+const chipWidth = (tech: Tech) => Math.ceil(CHIP_PAD + ICON + ICON_GAP + labelWidth(tech) + CHIP_PAD);
 
 /** Splits widths into rows no wider than `limit`, filling each row as far as it goes */
 function fillRows(widths: number[], limit: number) {
@@ -208,7 +214,7 @@ function card(language: Language, mode: Mode, icons: Map<string, Icon>) {
       return `<g class="chip" style="animation-delay:${i * 18}ms" transform="translate(${c.x} ${c.y})">
 <rect x="0.5" y="0.5" width="${c.w - 1}" height="${CHIP_H - 1}" rx="${CHIP_H / 2}" fill="${p.surface}" stroke="${p.border}"/>
 <path transform="translate(${CHIP_PAD} ${(CHIP_H - ICON) / 2}) scale(${round(ICON / 24)})" d="${icon.path}" fill="${brandTone(icon.color, mode)}"/>
-<text x="${CHIP_PAD + ICON + ICON_GAP}" y="${CHIP_H / 2 + 4.3}" font-family="${FONTS.sans}" font-size="${FONT_SIZE}" fill="${p.text}">${escapeXml(c.tech.name)}</text>
+<text x="${round(CHIP_PAD + ICON + ICON_GAP + labelWidth(c.tech) / 2)}" y="${CHIP_H / 2 + 4.3}" font-family="${FONTS.sans}" font-size="${FONT_SIZE}" fill="${p.text}" text-anchor="middle">${escapeXml(c.tech.name)}</text>
 </g>`;
     })
     .join("\n");

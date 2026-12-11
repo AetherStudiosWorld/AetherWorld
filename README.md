@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="Hello, I'm Veyro-Studios: TypeScript, JavaScript and Kotlin developer" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=91f235e6">
+  <img src="assets/banner-light.svg?v=150f90eb" alt="Hello, I'm Veyro-Studios: TypeScript, JavaScript and Kotlin developer" width="100%">
 </picture>
 
 <img src="https://readme-typing-svg.demolab.com?font=Lora&weight=500&size=22&duration=3200&pause=1000&color=C96442&center=true&vCenter=true&width=640&height=44&lines=Hi%2C+I'm+Veyro-Studios;TypeScript+on+every+platform;Angular%2C+React%2C+React+Native%2C+Expo;And+Kotlin%2C+because+it's+a+joy;Make+it+work%2C+then+make+it+beautiful" alt="Hi, I'm Veyro-Studios. TypeScript on every platform.">
@@ -23,8 +23,8 @@ for the web, phones, the desktop and the server, and I write Kotlin too.
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg">
-  <img src="assets/about-light.svg" alt="me.ts: a TypeScript object describing me. Loves TypeScript, JavaScript and Kotlin; builds for web (Angular, React, Next.js, Vue, Svelte), mobile (React Native, Expo, Jetpack Compose), desktop (Electron, Tauri) and server (Node.js, NestJS, Express, Ktor). Motto: make it work, then make it beautiful." width="563">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg?v=4abfb67c">
+  <img src="assets/about-light.svg?v=cd8f4442" alt="me.ts: a TypeScript object describing me. Loves TypeScript, JavaScript and Kotlin; builds for web (Angular, React, Next.js, Vue, Svelte), mobile (React Native, Expo, Jetpack Compose), desktop (Electron, Tauri) and server (Node.js, NestJS, Express, Ktor). Motto: make it work, then make it beautiful." width="563">
 </picture>
 
 </div>
@@ -34,18 +34,18 @@ for the web, phones, the desktop and the server, and I write Kotlin too.
 ## Languages & frameworks
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-typescript-dark.svg">
-  <img src="assets/stack-typescript-light.svg" alt="TypeScript: Angular, React, Next.js, Remix, Vue, Nuxt, Svelte, SolidJS, Qwik, Astro, React Native, Expo, Ionic, Capacitor, Electron, Tauri, NestJS, Express, Fastify, Hono, tRPC, GraphQL, Apollo, Prisma, Drizzle, TypeORM, Zod, Tailwind CSS, MUI, Chakra UI, shadcn/ui, Redux, TanStack Query, React Hook Form, Framer Motion, Node.js, Bun, Deno, Vite, Vitest, Jest, Storybook, Nx, Turborepo" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-typescript-dark.svg?v=52581f40">
+  <img src="assets/stack-typescript-light.svg?v=56696c8f" alt="TypeScript: Angular, React, Next.js, Remix, Vue, Nuxt, Svelte, SolidJS, Qwik, Astro, React Native, Expo, Ionic, Capacitor, Electron, Tauri, NestJS, Express, Fastify, Hono, tRPC, GraphQL, Apollo, Prisma, Drizzle, TypeORM, Zod, Tailwind CSS, MUI, Chakra UI, shadcn/ui, Redux, TanStack Query, React Hook Form, Framer Motion, Node.js, Bun, Deno, Vite, Vitest, Jest, Storybook, Nx, Turborepo" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-javascript-dark.svg">
-  <img src="assets/stack-javascript-light.svg" alt="JavaScript: jQuery, Three.js, D3, Chart.js, Alpine.js, Socket.IO, Lodash, Node.js, Express, npm, pnpm, Yarn, Webpack, Babel, Vite, ESLint, Prettier, Mocha, Jest" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-javascript-dark.svg?v=cff836b0">
+  <img src="assets/stack-javascript-light.svg?v=ab55626f" alt="JavaScript: jQuery, Three.js, D3, Chart.js, Alpine.js, Socket.IO, Lodash, Node.js, Express, npm, pnpm, Yarn, Webpack, Babel, Vite, ESLint, Prettier, Mocha, Jest" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-kotlin-dark.svg">
-  <img src="assets/stack-kotlin-light.svg" alt="Kotlin: Android, Jetpack Compose, Android Studio, Firebase, Kotlin Multiplatform, Compose Multiplatform, Ktor, Spring Boot, Gradle, IntelliJ IDEA, JUnit 5, SQLite" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-kotlin-dark.svg?v=a1858c45">
+  <img src="assets/stack-kotlin-light.svg?v=e19e03f1" alt="Kotlin: Android, Jetpack Compose, Android Studio, Firebase, Kotlin Multiplatform, Compose Multiplatform, Ktor, Spring Boot, Gradle, IntelliJ IDEA, JUnit 5, SQLite" width="100%">
 </picture>
 
 </div>
