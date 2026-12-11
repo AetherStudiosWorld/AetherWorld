@@ -1,59 +1,73 @@
-// Generates assets/banner.svg: an animated header with floating code symbols
-// in the colours of TypeScript, JavaScript and Kotlin.
-// Run: bun scripts/banner.ts
-let seed = 42;
-const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-const W = 1280, H = 320;
-const f = (n: number) => +n.toFixed(1);
+// Draws the profile header: assets/banner-light.svg and assets/banner-dark.svg.
+// A calm, warm banner with a serif name and code symbols drifting slowly upward.
+//
+//   bun scripts/banner.ts
+import { assertFits, escapeXml, FONTS, MODES, PALETTES, round, seededRandom, textWidth, writeSvg, type Palette } from "./theme.ts";
 
-const COLORS = ["#3178c6", "#f7df1e", "#7f52ff", "#e44857", "#5aa9ff"];
-const GLYPHS = ["{ }", "=>", "</>", "fun", "const", "?.", "val", "[ ]", "async", "::", "!!", "type", "( )", "let", "suspend"];
+const W = 1280;
+const H = 320;
+/** Text never comes closer than this to the left and right edges */
+const SAFE_WIDTH = W - 160;
 
-const symbols = Array.from({ length: 34 }, () => {
-  const x = f(rnd() * W), size = f(12 + rnd() * 16);
-  const dur = f(12 + rnd() * 14), delay = f(rnd() * dur);
-  const color = COLORS[Math.floor(rnd() * COLORS.length)];
-  const glyph = GLYPHS[Math.floor(rnd() * GLYPHS.length)];
-  const op = f(0.18 + rnd() * 0.32);
-  return `<text x="${x}" y="0" font-size="${size}" fill="${color}" opacity="${op}">${glyph.replace("<", "&lt;").replace(">", "&gt;")}<animateTransform attributeName="transform" type="translate" values="0 ${H + 30}; ${f((rnd() - 0.5) * 60)} -30" dur="${dur}s" begin="-${delay}s" repeatCount="indefinite"/></text>`;
-}).join("");
+const CONTENT = {
+  kicker: "HELLO, I'M",
+  name: "Veyro-Studios",
+  // en spaces: SVG collapses repeated regular spaces
+  languages: "TypeScript\u2002·\u2002JavaScript\u2002·\u2002Kotlin",
+  platforms: "WEB\u2002·\u2002MOBILE\u2002·\u2002DESKTOP\u2002·\u2002SERVER",
+};
 
-const dots = Array.from({ length: 60 }, () => {
-  const x = f(rnd() * W), y = f(rnd() * H), r = f(0.5 + rnd() * 1.2);
-  return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"><animate attributeName="opacity" values="0.7;0.1;0.7" dur="${f(2 + rnd() * 4)}s" begin="-${f(rnd() * 4)}s" repeatCount="indefinite"/></circle>`;
-}).join("");
+const GLYPHS = ["{ }", "=>", "</>", "fun", "val", "<T>", "?.", "async", "::", "const", "( )", "[ ]"];
 
-const pill = (x: number, label: string, fill: string, text: string) =>
-  `<g transform="translate(${x} 232)"><rect x="-78" y="-19" width="156" height="38" rx="19" fill="${fill}" opacity="0.95"/><text y="6" font-size="17" font-weight="600" fill="${text}" text-anchor="middle">${label}</text></g>`;
+/** Width of a line with extra letter spacing */
+const spacedWidth = (text: string, size: number, spacing: number, font: keyof typeof FONTS) =>
+  textWidth(text, size, font) + spacing * [...text].length;
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Veyro-Studios: TypeScript, JavaScript and Kotlin developer">
+function driftingGlyphs(p: Palette) {
+  const random = seededRandom(11);
+  return Array.from({ length: 22 }, () => {
+    const x = round(40 + random() * (W - 80));
+    const size = round(13 + random() * 9);
+    const duration = round(22 + random() * 18);
+    const delay = round(random() * duration);
+    const sway = round((random() - 0.5) * 50);
+    const glyph = escapeXml(GLYPHS[Math.floor(random() * GLYPHS.length)]!);
+    return `<text x="${x}" y="0" font-size="${size}" fill="${p.faint}" opacity="${round(0.25 + random() * 0.25)}">${glyph}<animateTransform attributeName="transform" type="translate" values="0 ${H + 20}; ${sway} -20" dur="${duration}s" begin="-${delay}s" repeatCount="indefinite"/></text>`;
+  }).join("\n");
+}
+
+function banner(p: Palette) {
+  const lines = [
+    { text: CONTENT.kicker, size: 15, spacing: 5, font: "sans" as const },
+    { text: CONTENT.name, size: 76, spacing: 0, font: "serif" as const },
+    { text: CONTENT.languages, size: 22, spacing: 0, font: "sans" as const },
+    { text: CONTENT.platforms, size: 13, spacing: 4, font: "sans" as const },
+  ];
+  for (const l of lines) assertFits(l.text, spacedWidth(l.text, l.size, l.spacing, l.font), SAFE_WIDTH);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Hello, I'm Veyro-Studios: TypeScript, JavaScript and Kotlin developer">
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="0.55" stop-color="#151a3a"/><stop offset="1" stop-color="#2a1640"/></linearGradient>
-  <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#5aa9ff"/><stop offset="0.5" stop-color="#7f52ff"/><stop offset="1" stop-color="#e44857"/>
-    <animateTransform attributeName="gradientTransform" type="translate" values="-0.4 0; 0.4 0; -0.4 0" dur="8s" repeatCount="indefinite"/>
-  </linearGradient>
-  <linearGradient id="kt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f52ff"/><stop offset="1" stop-color="#e44857"/></linearGradient>
-  <radialGradient id="glow1"><stop offset="0" stop-color="#3178c6" stop-opacity="0.45"/><stop offset="1" stop-color="#3178c6" stop-opacity="0"/></radialGradient>
-  <radialGradient id="glow2"><stop offset="0" stop-color="#7f52ff" stop-opacity="0.4"/><stop offset="1" stop-color="#7f52ff" stop-opacity="0"/></radialGradient>
-  <filter id="blur"><feGaussianBlur stdDeviation="10"/></filter>
+  <radialGradient id="warm-left"><stop offset="0" stop-color="${p.manilla}" stop-opacity="0.7"/><stop offset="1" stop-color="${p.manilla}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="warm-right"><stop offset="0" stop-color="${p.kraft}" stop-opacity="0.35"/><stop offset="1" stop-color="${p.kraft}" stop-opacity="0"/></radialGradient>
   <clipPath id="frame"><rect width="${W}" height="${H}" rx="20"/></clipPath>
 </defs>
-<g clip-path="url(#frame)" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace">
-  <rect width="${W}" height="${H}" fill="url(#bg)"/>
-  <circle cx="220" cy="60" r="260" fill="url(#glow1)"><animate attributeName="cx" values="200;300;200" dur="14s" repeatCount="indefinite"/></circle>
-  <circle cx="1080" cy="280" r="280" fill="url(#glow2)"><animate attributeName="cx" values="1100;980;1100" dur="16s" repeatCount="indefinite"/></circle>
-  ${dots}
-  ${symbols}
-  <g text-anchor="middle">
-    <text x="640" y="118" font-size="22" fill="#9fb0d8" letter-spacing="2">// hello, world</text>
-    <text x="640" y="182" font-size="68" font-weight="700" fill="url(#title)" filter="url(#blur)" opacity="0.55">Veyro-Studios</text>
-    <text x="640" y="182" font-size="68" font-weight="700" fill="url(#title)">Veyro-Studios</text>
-  </g>
-  ${pill(470, "TypeScript", "#3178c6", "#ffffff")}
-  ${pill(640, "JavaScript", "#f7df1e", "#1b1b1b")}
-  ${pill(810, "Kotlin", "url(#kt)", "#ffffff")}
+<g clip-path="url(#frame)" font-family="${FONTS.mono}">
+  <rect width="${W}" height="${H}" fill="${p.background}"/>
+  <circle cx="180" cy="40" r="300" fill="url(#warm-left)"><animate attributeName="r" values="280;330;280" dur="12s" repeatCount="indefinite"/></circle>
+  <circle cx="1120" cy="300" r="300" fill="url(#warm-right)"><animate attributeName="r" values="320;270;320" dur="14s" repeatCount="indefinite"/></circle>
+  ${driftingGlyphs(p)}
+</g>
+<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="20" fill="none" stroke="${p.border}"/>
+<g text-anchor="middle">
+  <text x="640" y="104" font-family="${FONTS.sans}" font-size="15" font-weight="600" letter-spacing="5" fill="${p.accent}">${CONTENT.kicker}</text>
+  <text x="640" y="182" font-family="${FONTS.serif}" font-size="76" fill="${p.text}">${CONTENT.name}</text>
+  <path d="M584 206 H696" stroke="${p.accent}" stroke-width="3" stroke-linecap="round" stroke-dasharray="112">
+    <animate attributeName="stroke-dashoffset" from="112" to="0" dur="1.4s" fill="freeze"/>
+  </path>
+  <text x="640" y="248" font-family="${FONTS.sans}" font-size="22" fill="${p.muted}">${CONTENT.languages}</text>
+  <text x="640" y="282" font-family="${FONTS.sans}" font-size="13" letter-spacing="4" fill="${p.faint}">${CONTENT.platforms}</text>
 </g>
 </svg>`;
-await Bun.write(new URL("../assets/banner.svg", import.meta.url), svg);
-console.log(`assets/banner.svg ${(svg.length / 1024).toFixed(1)} KB`);
+}
+
+for (const mode of MODES) await writeSvg(`assets/banner-${mode}.svg`, banner(PALETTES[mode]));

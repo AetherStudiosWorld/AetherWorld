@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="Hello, I'm Veyro-Studios: TypeScript, JavaScript and Kotlin developer">
+<defs>
+<radialGradient id="warm-left"><stop offset="0" stop-color="#5C4D3F" stop-opacity="0.7"/><stop offset="1" stop-color="#5C4D3F" stop-opacity="0"/></radialGradient>
+<radialGradient id="warm-right"><stop offset="0" stop-color="#D4A27F" stop-opacity="0.35"/><stop offset="1" stop-color="#D4A27F" stop-opacity="0"/></radialGradient>
+<clipPath id="frame"><rect width="1280" height="320" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#frame)" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace">
+<rect width="1280" height="320" fill="#1F1E1D"/>
+<circle cx="180" cy="40" r="300" fill="url(#warm-left)"><animate attributeName="r" values="280;330;280" dur="12s" repeatCount="indefinite"/></circle>
+<circle cx="1120" cy="300" r="300" fill="url(#warm-right)"><animate attributeName="r" values="320;270;320" dur="14s" repeatCount="indefinite"/></circle>
+<text x="40.1" y="0" font-size="17" fill="#7D7A72" opacity="0.4">val<animateTransform attributeName="transform" type="translate" values="0 340; 18 -20" dur="27.6s" begin="-1.2s" repeatCount="indefinite"/></text>
+<text x="601" y="0" font-size="17.3" fill="#7D7A72" opacity="0.3">=&gt;<animateTransform attributeName="transform" type="translate" values="0 340; 10.7 -20" dur="27.1s" begin="-5.9s" repeatCount="indefinite"/></text>
+<text x="745.7" y="0" font-size="20.4" fill="#7D7A72" opacity="0.4">::<animateTransform attributeName="transform" type="translate" values="0 340; -14.1 -20" dur="28.9s" begin="-2.4s" repeatCount="indefinite"/></text>
+<text x="705.4" y="0" font-size="17.3" fill="#7D7A72" opacity="0.3">{ }<animateTransform attributeName="transform" type="translate" values="0 340; 14.8 -20" dur="26.2s" begin="-8.1s" repeatCount="indefinite"/></text>
+<text x="731.2" y="0" font-size="19.4" fill="#7D7A72" opacity="0.3">?.<animateTransform attributeName="transform" type="translate" values="0 340; 19.3 -20" dur="22.2s" begin="-8.5s" repeatCount="indefinite"/></text>
+<text x="772.7" y="0" font-size="21.6" fill="#7D7A72" opacity="0.5">::<animateTransform attributeName="transform" type="translate" values="0 340; -24.1 -20" dur="27.8s" begin="-25.1s" repeatCount="indefinite"/></text>
+<text x="1179.1" y="0" font-size="15.6" fill="#7D7A72" opacity="0.5">::<animateTransform attributeName="transform" type="translate" values="0 340; 22.4 -20" dur="25s" begin="-20s" repeatCount="indefinite"/></text>
+<text x="1000.6" y="0" font-size="16.9" fill="#7D7A72" opacity="0.5">[ ]<animateTransform attributeName="transform" type="translate" values="0 340; -23.8 -20" dur="26.6s" begin="-16.4s" repeatCount="indefinite"/></text>
+<text x="462" y="0" font-size="20.9" fill="#7D7A72" opacity="0.4">?.<animateTransform attributeName="transform" type="translate" values="0 340; 22.6 -20" dur="22s" begin="-14.7s" repeatCount="indefinite"/></text>
+<text x="651.2" y="0" font-size="20.7" fill="#7D7A72" opacity="0.5">&lt;T&gt;<animateTransform attributeName="transform" type="translate" values="0 340; 24.9 -20" dur="29.8s" begin="-27.6s" repeatCount="indefinite"/></text>
+<text x="649.3" y="0" font-size="15" fill="#7D7A72" opacity="0.3">=&gt;<animateTransform attributeName="transform" type="translate" values="0 340; 16.4 -20" dur="22.9s" begin="-1.2s" repeatCount="indefinite"/></text>
+<text x="701.1" y="0" font-size="16.4" fill="#7D7A72" opacity="0.4">&lt;/&gt;<animateTransform attributeName="transform" type="translate" values="0 340; -6 -20" dur="30.5s" begin="-3.2s" repeatCount="indefinite"/></text>
+<text x="700.9" y="0" font-size="21.3" fill="#7D7A72" opacity="0.4">const<animateTransform attributeName="transform" type="translate" values="0 340; 24.7 -20" dur="23.8s" begin="-23.3s" repeatCount="indefinite"/></text>
+<text x="483.4" y="0" font-size="20.8" fill="#7D7A72" opacity="0.3">?.<animateTransform attributeName="transform" type="translate" values="0 340; -9.7 -20" dur="33.6s" begin="-16.9s" repeatCount="indefinite"/></text>
+<text x="1195" y="0" font-size="18.1" fill="#7D7A72" opacity="0.4">[ ]<animateTransform attributeName="transform" type="translate" values="0 340; -17 -20" dur="38.4s" begin="-5.6s" repeatCount="indefinite"/></text>
+<text x="385.8" y="0" font-size="20.4" fill="#7D7A72" opacity="0.3">?.<animateTransform attributeName="transform" type="translate" values="0 340; -0.8 -20" dur="28.5s" begin="-25.1s" repeatCount="indefinite"/></text>
+<text x="160.5" y="0" font-size="20.2" fill="#7D7A72" opacity="0.5">val<animateTransform attributeName="transform" type="translate" values="0 340; 12.9 -20" dur="37.7s" begin="-9.9s" repeatCount="indefinite"/></text>
+<text x="561.6" y="0" font-size="13" fill="#7D7A72" opacity="0.5">fun<animateTransform attributeName="transform" type="translate" values="0 340; 2.9 -20" dur="22.4s" begin="-0.7s" repeatCount="indefinite"/></text>
+<text x="420.2" y="0" font-size="18.8" fill="#7D7A72" opacity="0.4">&lt;/&gt;<animateTransform attributeName="transform" type="translate" values="0 340; 12.8 -20" dur="39.8s" begin="-19.6s" repeatCount="indefinite"/></text>
+<text x="633.8" y="0" font-size="15.2" fill="#7D7A72" opacity="0.3">&lt;T&gt;<animateTransform attributeName="transform" type="translate" values="0 340; 6.1 -20" dur="26.8s" begin="-13.3s" repeatCount="indefinite"/></text>
+<text x="629.4" y="0" font-size="17.6" fill="#7D7A72" opacity="0.4">&lt;T&gt;<animateTransform attributeName="transform" type="translate" values="0 340; 15.8 -20" dur="24.1s" begin="-15.2s" repeatCount="indefinite"/></text>
+<text x="296.7" y="0" font-size="20" fill="#7D7A72" opacity="0.3">val<animateTransform attributeName="transform" type="translate" values="0 340; 3.6 -20" dur="28.7s" begin="-3s" repeatCount="indefinite"/></text>
+</g>
+<rect x="0.5" y="0.5" width="1279" height="319" rx="20" fill="none" stroke="#3A3936"/>
+<g text-anchor="middle">
+<text x="640" y="104" font-family="system-ui, -apple-system, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="5" fill="#D97757">HELLO, I'M</text>
+<text x="640" y="182" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'DejaVu Serif', serif" font-size="76" fill="#F0EEE6">Veyro-Studios</text>
+<path d="M584 206 H696" stroke="#D97757" stroke-width="3" stroke-linecap="round" stroke-dasharray="112">
+<animate attributeName="stroke-dashoffset" from="112" to="0" dur="1.4s" fill="freeze"/>
+</path>
+<text x="640" y="248" font-family="system-ui, -apple-system, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#B7B3A8">TypeScript · JavaScript · Kotlin</text>
+<text x="640" y="282" font-family="system-ui, -apple-system, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13" letter-spacing="4" fill="#7D7A72">WEB · MOBILE · DESKTOP · SERVER</text>
+</g>
+</svg>

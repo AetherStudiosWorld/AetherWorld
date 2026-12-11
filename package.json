@@ -1,0 +1,13 @@
+{
+  "name": "veyro-studios-world",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "bun scripts/banner.ts && bun scripts/stack.ts",
+    "stats": "bun scripts/stats.ts",
+    "check": "bun check"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5"
+  }
+}
