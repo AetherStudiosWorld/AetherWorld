@@ -1,11 +1,11 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=624f6501">
-  <img src="assets/banner-light.svg?v=bac4ad46" alt="Hello, I'm Veyro-World: TypeScript, JavaScript and Kotlin developer" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=91f235e6">
+  <img src="assets/banner-light.svg?v=150f90eb" alt="Hello, I'm Veyro-Studios: TypeScript, JavaScript and Kotlin developer" width="100%">
 </picture>
 
-<img src="https://readme-typing-svg.demolab.com?font=Lora&weight=500&size=22&duration=3200&pause=1000&color=C96442&center=true&vCenter=true&width=640&height=44&lines=Hi%2C+I'm+Veyro-World;TypeScript+on+every+platform;Angular%2C+React%2C+React+Native%2C+Expo;And+Kotlin%2C+because+it's+a+joy;Make+it+work%2C+then+make+it+beautiful" alt="Hi, I'm Veyro-World. TypeScript on every platform.">
+<img src="https://readme-typing-svg.demolab.com?font=Lora&weight=500&size=22&duration=3200&pause=1000&color=C96442&center=true&vCenter=true&width=640&height=44&lines=Hi%2C+I'm+Veyro-Studios;TypeScript+on+every+platform;Angular%2C+React%2C+React+Native%2C+Expo;And+Kotlin%2C+because+it's+a+joy;Make+it+work%2C+then+make+it+beautiful" alt="Hi, I'm Veyro-Studios. TypeScript on every platform.">
 
 <a href="https://github.com/Veyro-Studios-World"><img src="https://komarev.com/ghpvc/?username=Veyro-Studios-World&label=profile%20views&color=c96442&style=flat" alt="Profile views"></a>
 <a href="https://github.com/Veyro-Studios-World?tab=followers"><img src="https://img.shields.io/github/followers/Veyro-Studios-World?label=followers&color=d4a27f&style=flat" alt="Followers"></a>
@@ -23,8 +23,8 @@ for the web, phones, the desktop and the server, and I write Kotlin too.
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg?v=ec923891">
-  <img src="assets/about-light.svg?v=458b1cf4" alt="me.ts: a TypeScript object describing me. Loves TypeScript, JavaScript and Kotlin; builds for web (Angular, React, Next.js, Vue, Svelte), mobile (React Native, Expo, Jetpack Compose), desktop (Electron, Tauri) and server (Node.js, NestJS, Express, Ktor). Motto: make it work, then make it beautiful." width="563">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg?v=4abfb67c">
+  <img src="assets/about-light.svg?v=cd8f4442" alt="me.ts: a TypeScript object describing me. Loves TypeScript, JavaScript and Kotlin; builds for web (Angular, React, Next.js, Vue, Svelte), mobile (React Native, Expo, Jetpack Compose), desktop (Electron, Tauri) and server (Node.js, NestJS, Express, Ktor). Motto: make it work, then make it beautiful." width="563">
 </picture>
 
 </div>
@@ -34,8 +34,8 @@ for the web, phones, the desktop and the server, and I write Kotlin too.
 ## Languages & frameworks
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-typescript-dark.svg?v=00977c87">
-  <img src="assets/stack-typescript-light.svg?v=408853d2" alt="TypeScript: Angular, React, Next.js, Remix, Vue, Nuxt, Svelte, SolidJS, Qwik, Astro, React Native, Expo, Ionic, Capacitor, Electron, Tauri, NestJS, Express, Fastify, Hono, tRPC, GraphQL, Apollo, Prisma, Drizzle, TypeORM, Zod, Tailwind CSS, MUI, Chakra UI, shadcn/ui, Redux, TanStack Query, React Hook Form, Framer Motion, Node.js, Bun, Deno, Vite, Vitest, Jest, Storybook, Nx, Turborepo" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-typescript-dark.svg?v=52581f40">
+  <img src="assets/stack-typescript-light.svg?v=56696c8f" alt="TypeScript: Angular, React, Next.js, Remix, Vue, Nuxt, Svelte, SolidJS, Qwik, Astro, React Native, Expo, Ionic, Capacitor, Electron, Tauri, NestJS, Express, Fastify, Hono, tRPC, GraphQL, Apollo, Prisma, Drizzle, TypeORM, Zod, Tailwind CSS, MUI, Chakra UI, shadcn/ui, Redux, TanStack Query, React Hook Form, Framer Motion, Node.js, Bun, Deno, Vite, Vitest, Jest, Storybook, Nx, Turborepo" width="100%">
 </picture>
 
 <picture>

@@ -8,7 +8,7 @@ interface Developer {
 }
 
 export const me = {
-  name: "Veyro-World",
+  name: "Veyro-Studios",
   loves: ["TypeScript", "JavaScript", "Kotlin"],
   builds: {
     web: ["Angular", "React", "Next.js", "Vue", "Svelte"],

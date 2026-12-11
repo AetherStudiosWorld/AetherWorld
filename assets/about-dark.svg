@@ -6,7 +6,7 @@ builds: Record&lt;Platform, readonly string[]&gt;;
 motto: string;
 }
 export const me = {
-name: &quot;Veyro-World&quot;,
+name: &quot;Veyro-Studios&quot;,
 loves: [&quot;TypeScript&quot;, &quot;JavaScript&quot;, &quot;Kotlin&quot;],
 builds: {
 web: [&quot;Angular&quot;, &quot;React&quot;, &quot;Next.js&quot;, &quot;Vue&quot;, &quot;Svelte&quot;],
@@ -44,7 +44,7 @@ motto: &quot;Make it work, then make it beautiful.&quot;,
 <text x="28" y="270" fill="#3A3936" font-size="12.5" text-anchor="start">10</text>
 <text x="66.7488" y="270" xml:space="preserve"><tspan fill="#D97757">export</tspan><tspan fill="#B7B3A8"> </tspan><tspan fill="#D97757">const</tspan><tspan fill="#B7B3A8"> </tspan><tspan fill="#B7B3A8">me</tspan><tspan fill="#B7B3A8"> </tspan><tspan fill="#7D7A72">=</tspan><tspan fill="#B7B3A8"> </tspan><tspan fill="#7D7A72">{</tspan></text>
 <text x="28" y="292" fill="#3A3936" font-size="12.5" text-anchor="start">11</text>
-<text x="66.7488" y="292" xml:space="preserve"><tspan fill="#B7B3A8">  </tspan><tspan fill="#F0EEE6">name</tspan><tspan fill="#7D7A72">:</tspan><tspan fill="#B7B3A8"> </tspan><tspan fill="#9DB8AD">&quot;Veyro-World&quot;</tspan><tspan fill="#7D7A72">,</tspan></text>
+<text x="66.7488" y="292" xml:space="preserve"><tspan fill="#B7B3A8">  </tspan><tspan fill="#F0EEE6">name</tspan><tspan fill="#7D7A72">:</tspan><tspan fill="#B7B3A8"> </tspan><tspan fill="#9DB8AD">&quot;Veyro-Studios&quot;</tspan><tspan fill="#7D7A72">,</tspan></text>
 <text x="28" y="314" fill="#3A3936" font-size="12.5" text-anchor="start">12</text>
 <text x="66.7488" y="314" xml:space="preserve"><tspan fill="#B7B3A8">  </tspan><tspan fill="#F0EEE6">loves</tspan><tspan fill="#7D7A72">:</tspan><tspan fill="#B7B3A8"> </tspan><tspan fill="#7D7A72">[</tspan><tspan fill="#9DB8AD">&quot;TypeScript&quot;</tspan><tspan fill="#7D7A72">,</tspan><tspan fill="#B7B3A8"> </tspan><tspan fill="#9DB8AD">&quot;JavaScript&quot;</tspan><tspan fill="#7D7A72">,</tspan><tspan fill="#B7B3A8"> </tspan><tspan fill="#9DB8AD">&quot;Kotlin&quot;</tspan><tspan fill="#7D7A72">],</tspan></text>
 <text x="28" y="336" fill="#3A3936" font-size="12.5" text-anchor="start">13</text>

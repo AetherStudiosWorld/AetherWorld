@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="Hello, I'm Veyro-World: TypeScript, JavaScript and Kotlin developer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="Hello, I'm Veyro-Studios: TypeScript, JavaScript and Kotlin developer">
 <defs>
 <radialGradient id="warm-left"><stop offset="0" stop-color="#5C4D3F" stop-opacity="0.7"/><stop offset="1" stop-color="#5C4D3F" stop-opacity="0"/></radialGradient>
 <radialGradient id="warm-right"><stop offset="0" stop-color="#D4A27F" stop-opacity="0.35"/><stop offset="1" stop-color="#D4A27F" stop-opacity="0"/></radialGradient>
@@ -34,7 +34,7 @@
 <rect x="0.5" y="0.5" width="1279" height="319" rx="20" fill="none" stroke="#3A3936"/>
 <g text-anchor="middle">
 <text x="640" y="104" font-family="system-ui, -apple-system, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="5" fill="#D97757">HELLO, I'M</text>
-<text x="640" y="182" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'DejaVu Serif', serif" font-size="76" fill="#F0EEE6">Veyro-World</text>
+<text x="640" y="182" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'DejaVu Serif', serif" font-size="76" fill="#F0EEE6">Veyro-Studios</text>
 <path d="M584 206 H696" stroke="#D97757" stroke-width="3" stroke-linecap="round" stroke-dasharray="112">
 <animate attributeName="stroke-dashoffset" from="112" to="0" dur="1.4s" fill="freeze"/>
 </path>
