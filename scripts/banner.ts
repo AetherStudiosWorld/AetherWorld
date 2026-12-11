@@ -11,7 +11,7 @@ const SAFE_WIDTH = W - 160;
 
 const CONTENT = {
   kicker: "HELLO, I'M",
-  name: "Veyro-Studios",
+  name: "AetherWorld",
   // en spaces: SVG collapses repeated regular spaces
   languages: "TypeScript\u2002·\u2002JavaScript\u2002·\u2002Kotlin",
   platforms: "WEB\u2002·\u2002MOBILE\u2002·\u2002DESKTOP\u2002·\u2002SERVER",
@@ -45,7 +45,7 @@ function banner(p: Palette) {
   ];
   for (const l of lines) assertFits(l.text, spacedWidth(l.text, l.size, l.spacing, l.font), SAFE_WIDTH);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Hello, I'm Veyro-Studios: TypeScript, JavaScript and Kotlin developer">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Hello, I'm AetherWorld: TypeScript, JavaScript and Kotlin developer">
 <defs>
   <radialGradient id="warm-left"><stop offset="0" stop-color="${p.manilla}" stop-opacity="0.7"/><stop offset="1" stop-color="${p.manilla}" stop-opacity="0"/></radialGradient>
   <radialGradient id="warm-right"><stop offset="0" stop-color="${p.kraft}" stop-opacity="0.35"/><stop offset="1" stop-color="${p.kraft}" stop-opacity="0"/></radialGradient>

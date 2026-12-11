@@ -1,11 +1,11 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=91f235e6">
-  <img src="assets/banner-light.svg?v=150f90eb" alt="Hello, I'm Veyro-Studios: TypeScript, JavaScript and Kotlin developer" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=a767931b">
+  <img src="assets/banner-light.svg?v=012406f5" alt="Hello, I'm AetherWorld: TypeScript, JavaScript and Kotlin developer" width="100%">
 </picture>
 
-<img src="https://readme-typing-svg.demolab.com?font=Lora&weight=500&size=22&duration=3200&pause=1000&color=C96442&center=true&vCenter=true&width=640&height=44&lines=Hi%2C+I'm+Veyro-Studios;TypeScript+on+every+platform;Angular%2C+React%2C+React+Native%2C+Expo;And+Kotlin%2C+because+it's+a+joy;Make+it+work%2C+then+make+it+beautiful" alt="Hi, I'm Veyro-Studios. TypeScript on every platform.">
+<img src="https://readme-typing-svg.demolab.com?font=Lora&weight=500&size=22&duration=3200&pause=1000&color=C96442&center=true&vCenter=true&width=640&height=44&lines=Hi%2C+I'm+AetherWorld;TypeScript+on+every+platform;Angular%2C+React%2C+React+Native%2C+Expo;And+Kotlin%2C+because+it's+a+joy;Make+it+work%2C+then+make+it+beautiful" alt="Hi, I'm AetherWorld. TypeScript on every platform.">
 
 <a href="https://github.com/AetherStudiosWorld"><img src="https://komarev.com/ghpvc/?username=AetherStudiosWorld&label=profile%20views&color=c96442&style=flat" alt="Profile views"></a>
 <a href="https://github.com/AetherStudiosWorld?tab=followers"><img src="https://img.shields.io/github/followers/AetherStudiosWorld?label=followers&color=d4a27f&style=flat" alt="Followers"></a>
@@ -17,7 +17,7 @@
 
 ## About me
 
-I'm **Veyro-Studios**, a developer who loves building with TypeScript everywhere:<br>
+I'm **AetherWorld**, a developer who loves building with TypeScript everywhere:<br>
 web apps with Angular and React, mobile apps with React Native and Expo,<br>
 desktop apps with Electron, and fast servers with Node.js.
 
@@ -39,8 +39,8 @@ Right now I'm building **[Winter Night](https://github.com/AetherStudiosWorld/Sn
 ## Languages & frameworks
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-typescript-dark.svg?v=4329e462">
-  <img src="assets/stack-typescript-light.svg?v=f482a645" alt="TypeScript: Angular, React, Next.js, Remix, Vue, Nuxt, Svelte, SolidJS, Qwik, Astro, React Native, Expo, Ionic, Capacitor, Electron, Tauri, NestJS, Express, Fastify, Hono, tRPC, GraphQL, Apollo, Prisma, Drizzle, TypeORM, Zod, Tailwind CSS, MUI, Chakra UI, shadcn/ui, Redux, TanStack Query, React Hook Form, Framer Motion, Node.js, Bun, Deno, Vite, Vitest, Jest, Storybook, Nx, Turborepo" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-typescript-dark.svg?v=7b9f277f">
+  <img src="assets/stack-typescript-light.svg?v=2186fb94" alt="TypeScript: Angular, React, Next.js, Remix, Vue, Nuxt, Svelte, SolidJS, Qwik, Astro, React Native, Expo, Ionic, Capacitor, Electron, Tauri, NestJS, Express, Fastify, Hono, tRPC, GraphQL, Apollo, Prisma, Drizzle, TypeORM, Zod, Tailwind CSS, MUI, Chakra UI, shadcn/ui, Redux, TanStack Query, React Hook Form, Framer Motion, Node.js, Bun, Deno, Vite, Vitest, Jest, Storybook, Nx, Turborepo" width="100%">
 </picture>
 
 <picture>
