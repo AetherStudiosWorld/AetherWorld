@@ -1,71 +1,101 @@
-// Draws the tech stack card: assets/stack-light.svg and assets/stack-dark.svg.
-// Logos come from Simple Icons and are embedded, so the card needs no service to render.
-// Chips flow into rows that always fit the card, however long the list gets.
+// Draws one card per language with its frameworks and tools, each with its own logo:
+//   assets/stack-{typescript,javascript,kotlin}-{light,dark}.svg
+//
+// Logos come from Simple Icons (https://simpleicons.org) and are embedded, so the cards
+// render without any service. Brand colours are kept but toned down to fit the palette.
 //
 //   bun scripts/stack.ts
-import { assertFits, escapeXml, FONTS, MODES, PALETTES, round, textWidth, writeSvg, type Palette } from "./theme.ts";
+import { assertFits, brandTone, escapeXml, FONTS, MODES, PALETTES, round, textWidth, writeSvg, type Mode } from "./theme.ts";
 
+// ---------- Data ----------
 interface Tech {
   name: string;
-  /** Simple Icons slug: https://simpleicons.org */
+  /** Simple Icons slug */
   icon: string;
 }
 
-interface Group {
+interface Section {
   title: string;
-  /** Drawn with the accent colour */
-  highlight?: boolean;
   items: Tech[];
 }
 
-const t = (name: string, icon: string): Tech => ({ name, icon });
+interface Language {
+  id: string;
+  name: string;
+  icon: string;
+  tagline: string;
+  sections: Section[];
+}
 
-const STACK: Group[] = [
-  { title: "Languages", highlight: true, items: [t("TypeScript", "typescript"), t("JavaScript", "javascript"), t("Kotlin", "kotlin")] },
+/** "Name:slug" pairs keep the lists below short and easy to scan */
+const techs = (...pairs: string[]): Tech[] =>
+  pairs.map((pair) => {
+    const [name, icon] = pair.split(":") as [string, string];
+    return { name, icon };
+  });
+
+const LANGUAGES: Language[] = [
   {
-    title: "Web",
-    items: [t("Angular", "angular"), t("React", "react"), t("Next.js", "nextdotjs"), t("Vue", "vuedotjs"), t("Nuxt", "nuxt"), t("Svelte", "svelte"), t("Astro", "astro"), t("Tailwind CSS", "tailwindcss")],
+    id: "typescript",
+    name: "TypeScript",
+    icon: "typescript",
+    tagline: "My main language, on every platform",
+    sections: [
+      { title: "Web", items: techs("Angular:angular", "React:react", "Next.js:nextdotjs", "Remix:remix", "Vue:vuedotjs", "Nuxt:nuxt", "Svelte:svelte", "SolidJS:solid", "Qwik:qwik", "Astro:astro") },
+      { title: "Mobile", items: techs("React Native:react", "Expo:expo", "Ionic:ionic", "Capacitor:capacitor") },
+      { title: "Desktop", items: techs("Electron:electron", "Tauri:tauri") },
+      { title: "Server", items: techs("NestJS:nestjs", "Express:express", "Fastify:fastify", "Hono:hono", "tRPC:trpc", "GraphQL:graphql", "Apollo:apollographql") },
+      { title: "Data", items: techs("Prisma:prisma", "Drizzle:drizzle", "TypeORM:typeorm", "Zod:zod") },
+      {
+        title: "UI & state",
+        items: techs("Tailwind CSS:tailwindcss", "MUI:mui", "Chakra UI:chakraui", "shadcn/ui:shadcnui", "Redux:redux", "TanStack Query:reactquery", "React Hook Form:reacthookform", "Framer Motion:framer"),
+      },
+      { title: "Tooling", items: techs("Node.js:nodedotjs", "Bun:bun", "Deno:deno", "Vite:vite", "Vitest:vitest", "Jest:jest", "Storybook:storybook", "Nx:nx", "Turborepo:turborepo") },
+    ],
   },
   {
-    title: "Mobile",
-    items: [t("React Native", "react"), t("Expo", "expo"), t("Ionic", "ionic"), t("Capacitor", "capacitor"), t("Android", "android"), t("Jetpack Compose", "jetpackcompose")],
+    id: "javascript",
+    name: "JavaScript",
+    icon: "javascript",
+    tagline: "The language of the web, and where it all started",
+    sections: [
+      { title: "Libraries", items: techs("jQuery:jquery", "Three.js:threedotjs", "D3:d3", "Chart.js:chartdotjs", "Alpine.js:alpinedotjs", "Socket.IO:socketdotio", "Lodash:lodash") },
+      { title: "Runtime", items: techs("Node.js:nodedotjs", "Express:express", "npm:npm", "pnpm:pnpm", "Yarn:yarn") },
+      { title: "Tooling", items: techs("Webpack:webpack", "Babel:babel", "Vite:vite", "ESLint:eslint", "Prettier:prettier", "Mocha:mocha", "Jest:jest") },
+    ],
   },
   {
-    title: "Server",
-    items: [t("Node.js", "nodedotjs"), t("NestJS", "nestjs"), t("Express", "express"), t("Fastify", "fastify"), t("GraphQL", "graphql"), t("tRPC", "trpc"), t("Prisma", "prisma"), t("Ktor", "ktor")],
-  },
-  { title: "Desktop", items: [t("Electron", "electron"), t("Tauri", "tauri")] },
-  {
-    title: "Tooling",
-    items: [t("Bun", "bun"), t("Deno", "deno"), t("Vite", "vite"), t("Redux", "redux"), t("Jest", "jest"), t("Vitest", "vitest"), t("Gradle", "gradle"), t("Git", "git")],
+    id: "kotlin",
+    name: "Kotlin",
+    icon: "kotlin",
+    tagline: "Concise, safe and a joy to write",
+    sections: [
+      { title: "Android", items: techs("Android:android", "Jetpack Compose:jetpackcompose", "Android Studio:androidstudio", "Firebase:firebase") },
+      { title: "Multiplatform", items: techs("Kotlin Multiplatform:kotlin", "Compose Multiplatform:jetpackcompose") },
+      { title: "Server", items: techs("Ktor:ktor", "Spring Boot:springboot") },
+      { title: "Tooling", items: techs("Gradle:gradle", "IntelliJ IDEA:intellijidea", "JUnit 5:junit5", "SQLite:sqlite") },
+    ],
   },
 ];
 
 // ---------- Layout (px) ----------
 const W = 880;
 const PAD = 32;
-const LABEL_W = 116;
+const LABEL_W = 132;
 const CHIPS_X = PAD + LABEL_W;
 const CHIPS_W = W - CHIPS_X - PAD;
-const CHIP_H = 32;
-const CHIP_PAD = 13;
-const ICON = 15;
-const ICON_GAP = 8;
-const FONT_SIZE = 13;
-const GAP_X = 8;
-const GAP_Y = 10;
-const GROUP_GAP = 22;
-const HEADER_H = 92;
+const HEADER_H = 104;
+const LOGO = 36;
+const CHIP_H = 30;
+const CHIP_PAD = 12;
+const ICON = 14;
+const ICON_GAP = 7;
+const FONT_SIZE = 12.5;
+const GAP_X = 7;
+const GAP_Y = 8;
+const SECTION_GAP = 18;
 
-const chipWidth = (tech: Tech) => CHIP_PAD + ICON + ICON_GAP + textWidth(tech.name, FONT_SIZE) + CHIP_PAD;
-
-interface PlacedChip {
-  tech: Tech;
-  x: number;
-  y: number;
-  w: number;
-  highlight: boolean;
-}
+const chipWidth = (tech: Tech) => Math.ceil(CHIP_PAD + ICON + ICON_GAP + textWidth(tech.name, FONT_SIZE) + CHIP_PAD);
 
 /** Splits widths into rows no wider than `limit`, filling each row as far as it goes */
 function fillRows(widths: number[], limit: number) {
@@ -84,7 +114,7 @@ function fillRows(widths: number[], limit: number) {
 
 /**
  * Balanced rows, like CSS `text-wrap: balance`: keep the fewest rows the chips need,
- * but narrow the limit until they're as even as possible, so no chip is left alone on a row.
+ * but narrow the limit until they're as even as possible, so no chip sits alone on a row.
  */
 function balancedRows(widths: number[]) {
   const count = fillRows(widths, CHIPS_W).length;
@@ -97,82 +127,109 @@ function balancedRows(widths: number[]) {
   return best;
 }
 
-/** Places each group's chips in balanced rows, below a label on the left */
-function layout() {
-  const chips: PlacedChip[] = [];
-  const groups: { title: string; y: number }[] = [];
+interface Placed {
+  tech: Tech;
+  x: number;
+  y: number;
+  w: number;
+}
+
+function layout(language: Language) {
+  const chips: Placed[] = [];
+  const labels: { title: string; y: number }[] = [];
   let y = HEADER_H;
-  for (const group of STACK) {
-    groups.push({ title: group.title, y });
-    const widths = group.items.map((tech) => {
-      const w = Math.ceil(chipWidth(tech));
+  for (const section of language.sections) {
+    assertFits(section.title, textWidth(section.title.toUpperCase(), 11) + 1.6 * section.title.length, LABEL_W - 12);
+    labels.push({ title: section.title, y });
+    const widths = section.items.map((tech) => {
+      const w = chipWidth(tech);
       assertFits(tech.name, w, CHIPS_W);
       return w;
     });
     for (const row of balancedRows(widths)) {
       let x = 0;
       for (const i of row) {
-        chips.push({ tech: group.items[i]!, x: CHIPS_X + x, y, w: widths[i]!, highlight: !!group.highlight });
+        chips.push({ tech: section.items[i]!, x: CHIPS_X + x, y, w: widths[i]! });
         x += widths[i]! + GAP_X;
       }
       y += CHIP_H + GAP_Y;
     }
-    y += GROUP_GAP - GAP_Y;
+    y += SECTION_GAP - GAP_Y;
   }
-  return { chips, groups, height: y - GROUP_GAP + PAD };
+  return { chips, labels, height: y - SECTION_GAP + PAD };
+}
+
+// ---------- Icons ----------
+interface Icon {
+  path: string;
+  color: string;
+}
+
+async function fetchIcon(slug: string): Promise<Icon> {
+  const res = await fetch(`https://cdn.simpleicons.org/${slug}`);
+  if (!res.ok) throw new Error(`Simple Icons has no "${slug}" (${res.status})`);
+  const svg = await res.text();
+  const path = svg.match(/<path[^>]* d="([^"]+)"/)?.[1];
+  const color = svg.match(/fill="(#[0-9A-Fa-f]{6})"/)?.[1];
+  if (!path || !color) throw new Error(`Couldn't read the "${slug}" icon`);
+  return { path, color };
 }
 
 async function loadIcons() {
-  const slugs = [...new Set(STACK.flatMap((g) => g.items.map((i) => i.icon)))];
-  const entries = await Promise.all(
-    slugs.map(async (slug) => {
-      const res = await fetch(`https://cdn.simpleicons.org/${slug}`);
-      if (!res.ok) throw new Error(`Simple Icons has no "${slug}" (${res.status})`);
-      const d = (await res.text()).match(/<path[^>]* d="([^"]+)"/)?.[1];
-      if (!d) throw new Error(`Couldn't read the "${slug}" icon`);
-      return [slug, d] as const;
-    }),
-  );
-  return new Map(entries);
+  const slugs = new Set(LANGUAGES.flatMap((l) => [l.icon, ...l.sections.flatMap((s) => s.items.map((i) => i.icon))]));
+  return new Map(await Promise.all([...slugs].map(async (slug) => [slug, await fetchIcon(slug)] as const)));
 }
 
-function card(p: Palette, icons: Map<string, string>) {
-  const { chips, groups, height } = layout();
+// ---------- Drawing ----------
+function card(language: Language, mode: Mode, icons: Map<string, Icon>) {
+  const p = PALETTES[mode];
+  const { chips, labels, height } = layout(language);
+  const logo = icons.get(language.icon)!;
+  const count = language.sections.reduce((n, s) => n + s.items.length, 0);
+  const countLabel = `${count} frameworks & tools`;
+  const titleX = PAD + LOGO + 16;
+  assertFits(
+    `${language.name} header`,
+    Math.max(textWidth(language.name, 26, "serif"), textWidth(language.tagline, 13)) + textWidth(countLabel, 12) + 24,
+    W - titleX - PAD,
+  );
 
-  const labels = groups
+  const sectionLabels = labels
     .map(
-      (g, i) =>
-        `${i ? `<line x1="${PAD}" x2="${W - PAD}" y1="${g.y - GROUP_GAP / 2}" y2="${g.y - GROUP_GAP / 2}" stroke="${p.border}"/>` : ""}
-<text x="${PAD}" y="${g.y + CHIP_H / 2 + 4}" font-family="${FONTS.sans}" font-size="11" font-weight="600" letter-spacing="1.6" fill="${p.faint}">${g.title.toUpperCase()}</text>`,
+      (l, i) => `${i ? `<line x1="${PAD}" x2="${W - PAD}" y1="${l.y - SECTION_GAP / 2}" y2="${l.y - SECTION_GAP / 2}" stroke="${p.border}"/>` : ""}
+<text x="${PAD}" y="${l.y + CHIP_H / 2 + 4}" font-family="${FONTS.sans}" font-size="11" font-weight="600" letter-spacing="1.6" fill="${p.faint}">${escapeXml(l.title.toUpperCase())}</text>`,
     )
     .join("\n");
 
-  const body = chips
+  const chipMarkup = chips
     .map((c, i) => {
-      const tint = c.highlight ? p.accent : p.muted;
-      const scale = round(ICON / 24);
-      return `<g class="chip" style="animation-delay:${i * 25}ms" transform="translate(${c.x} ${c.y})">
-<rect x="0.5" y="0.5" width="${c.w - 1}" height="${CHIP_H - 1}" rx="${CHIP_H / 2}" fill="${p.surface}" stroke="${c.highlight ? p.accent : p.border}"/>
-<path transform="translate(${CHIP_PAD} ${(CHIP_H - ICON) / 2}) scale(${scale})" d="${icons.get(c.tech.icon)}" fill="${tint}"/>
-<text x="${CHIP_PAD + ICON + ICON_GAP}" y="${CHIP_H / 2 + 4.5}" font-family="${FONTS.sans}" font-size="${FONT_SIZE}" fill="${p.text}">${escapeXml(c.tech.name)}</text>
+      const icon = icons.get(c.tech.icon)!;
+      return `<g class="chip" style="animation-delay:${i * 18}ms" transform="translate(${c.x} ${c.y})">
+<rect x="0.5" y="0.5" width="${c.w - 1}" height="${CHIP_H - 1}" rx="${CHIP_H / 2}" fill="${p.surface}" stroke="${p.border}"/>
+<path transform="translate(${CHIP_PAD} ${(CHIP_H - ICON) / 2}) scale(${round(ICON / 24)})" d="${icon.path}" fill="${brandTone(icon.color, mode)}"/>
+<text x="${CHIP_PAD + ICON + ICON_GAP}" y="${CHIP_H / 2 + 4.3}" font-family="${FONTS.sans}" font-size="${FONT_SIZE}" fill="${p.text}">${escapeXml(c.tech.name)}</text>
 </g>`;
     })
     .join("\n");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${height}" width="${W}" height="${height}" role="img" aria-label="Tech stack: ${escapeXml(STACK.flatMap((g) => g.items.map((i) => i.name)).join(", "))}">
+  const names = language.sections.flatMap((s) => s.items.map((i) => i.name));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${height}" width="${W}" height="${height}" role="img" aria-label="${escapeXml(`${language.name}: ${names.join(", ")}`)}">
 <style>
-  .chip { animation: rise .5s ease-out backwards; }
-  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+  .chip { animation: rise .45s ease-out backwards; }
+  @keyframes rise { from { opacity: 0; transform: translateY(5px); } }
 </style>
 <rect x="0.5" y="0.5" width="${W - 1}" height="${height - 1}" rx="18" fill="${p.background}" stroke="${p.border}"/>
-<text x="${PAD}" y="50" font-family="${FONTS.serif}" font-size="24" fill="${p.text}">What I build with</text>
-<text x="${PAD}" y="73" font-family="${FONTS.sans}" font-size="13" fill="${p.muted}">TypeScript on every platform, from Angular to React Native and Expo, plus Kotlin.</text>
-${labels}
-${body}
+<path transform="translate(${PAD} ${PAD}) scale(${round(LOGO / 24)})" d="${logo.path}" fill="${brandTone(logo.color, mode)}"/>
+<text x="${titleX}" y="${PAD + 21}" font-family="${FONTS.serif}" font-size="26" fill="${p.text}">${language.name}</text>
+<text x="${titleX}" y="${PAD + 42}" font-family="${FONTS.sans}" font-size="13" fill="${p.muted}">${escapeXml(language.tagline)}</text>
+<text x="${W - PAD}" y="${PAD + 21}" font-family="${FONTS.sans}" font-size="12" fill="${p.faint}" text-anchor="end">${escapeXml(countLabel)}</text>
+<line x1="${PAD}" x2="${W - PAD}" y1="${HEADER_H - SECTION_GAP / 2 - 4}" y2="${HEADER_H - SECTION_GAP / 2 - 4}" stroke="${p.border}"/>
+${sectionLabels}
+${chipMarkup}
 </svg>`;
 }
 
-// the chips are drawn after the CSS rule above, so the stagger works with `backwards`;
-// static renderers simply show the final state
 const icons = await loadIcons();
-for (const mode of MODES) await writeSvg(`assets/stack-${mode}.svg`, card(PALETTES[mode], icons));
+for (const language of LANGUAGES) {
+  for (const mode of MODES) await writeSvg(`assets/stack-${language.id}-${mode}.svg`, card(language, mode, icons));
+}

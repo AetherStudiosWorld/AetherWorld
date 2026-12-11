@@ -40,11 +40,21 @@ export const me = {
 } as const satisfies Developer;
 ```
 
-## Stack
+## Languages & frameworks
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <img src="assets/stack-light.svg" alt="Tech stack: TypeScript, JavaScript, Kotlin, Angular, React, Next.js, Vue, Nuxt, Svelte, Astro, Tailwind CSS, React Native, Expo, Ionic, Capacitor, Android, Jetpack Compose, Node.js, NestJS, Express, Fastify, GraphQL, tRPC, Prisma, Ktor, Electron, Tauri, Bun, Deno, Vite, Redux, Jest, Vitest, Gradle, Git" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-typescript-dark.svg">
+  <img src="assets/stack-typescript-light.svg" alt="TypeScript: Angular, React, Next.js, Remix, Vue, Nuxt, Svelte, SolidJS, Qwik, Astro, React Native, Expo, Ionic, Capacitor, Electron, Tauri, NestJS, Express, Fastify, Hono, tRPC, GraphQL, Apollo, Prisma, Drizzle, TypeORM, Zod, Tailwind CSS, MUI, Chakra UI, shadcn/ui, Redux, TanStack Query, React Hook Form, Framer Motion, Node.js, Bun, Deno, Vite, Vitest, Jest, Storybook, Nx, Turborepo" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-javascript-dark.svg">
+  <img src="assets/stack-javascript-light.svg" alt="JavaScript: jQuery, Three.js, D3, Chart.js, Alpine.js, Socket.IO, Lodash, Node.js, Express, npm, pnpm, Yarn, Webpack, Babel, Vite, ESLint, Prettier, Mocha, Jest" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-kotlin-dark.svg">
+  <img src="assets/stack-kotlin-light.svg" alt="Kotlin: Android, Jetpack Compose, Android Studio, Firebase, Kotlin Multiplatform, Compose Multiplatform, Ktor, Spring Boot, Gradle, IntelliJ IDEA, JUnit 5, SQLite" width="100%">
 </picture>
 
 ## Featured project

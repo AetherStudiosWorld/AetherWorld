@@ -92,6 +92,46 @@ export function seededRandom(seed: number) {
   return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
 }
 
+// ---------- Colour ----------
+type Hsl = { h: number; s: number; l: number };
+
+function hexToHsl(hex: string): Hsl {
+  const n = parseInt(hex.replace("#", ""), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => v / 255) as [number, number, number];
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  if (max === min) return { h: 0, s: 0, l };
+  const d = max - min;
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  const h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return { h: h * 60, s, l };
+}
+
+function hslToHex({ h, s, l }: Hsl) {
+  const k = (n: number) => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const channel = (n: number) => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+  return `#${[0, 8, 4].map((n) => Math.round(channel(n) * 255).toString(16).padStart(2, "0")).join("")}`.toUpperCase();
+}
+
+const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+
+/**
+ * A brand colour, calmed down to sit in the palette: the hue is kept, neon saturation is
+ * toned down and the lightness is pulled into a range that reads well on this mode's
+ * background. Black and white logos (no real hue) take the text colour instead.
+ */
+export function brandTone(hex: string, mode: Mode) {
+  const c = hexToHsl(hex);
+  if (c.s < 0.15 || c.l < 0.12 || c.l > 0.94) return PALETTES[mode].text;
+  // yellows turn olive when darkened, so on light backgrounds they stay a warm gold
+  const yellow = mode === "light" && c.h >= 38 && c.h <= 70;
+  const [minL, maxL] = mode === "light" ? [0.3, yellow ? 0.5 : 0.48] : [0.6, 0.74];
+  const maxS = yellow ? 0.78 : 0.62;
+  return hslToHex({ h: yellow ? Math.min(c.h, 44) : c.h, s: Math.min(c.s, maxS), l: clamp(c.l, minL, maxL) });
+}
+
 /** Writes an SVG next to the repo root and reports its size */
 export async function writeSvg(path: string, svg: string) {
   const compact = svg.replace(/\n\s*/g, "\n").trim();
