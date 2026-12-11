@@ -73,12 +73,12 @@ Snow settles on your windows, and you can roll snowballs into a snowman.<br>
 ## GitHub activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Veyro-Studios-World/Veyro-Studios-World/output/stats-dark.svg">
-  <img src="https://raw.githubusercontent.com/Veyro-Studios-World/Veyro-Studios-World/output/stats-light.svg" alt="GitHub stats" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Veyro-Studios-World/Veyro-World/output/stats-dark.svg">
+  <img src="https://raw.githubusercontent.com/Veyro-Studios-World/Veyro-World/output/stats-light.svg" alt="GitHub stats" width="49%">
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Veyro-Studios-World/Veyro-Studios-World/output/languages-dark.svg">
-  <img src="https://raw.githubusercontent.com/Veyro-Studios-World/Veyro-Studios-World/output/languages-light.svg" alt="Most used languages" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Veyro-Studios-World/Veyro-World/output/languages-dark.svg">
+  <img src="https://raw.githubusercontent.com/Veyro-Studios-World/Veyro-World/output/languages-light.svg" alt="Most used languages" width="49%">
 </picture>
 
 <picture>
@@ -87,8 +87,8 @@ Snow settles on your windows, and you can roll snowballs into a snowman.<br>
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Veyro-Studios-World/Veyro-Studios-World/output/snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/Veyro-Studios-World/Veyro-Studios-World/output/snake-light.svg" alt="A snake eating my contribution graph" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Veyro-Studios-World/Veyro-World/output/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/Veyro-Studios-World/Veyro-World/output/snake-light.svg" alt="A snake eating my contribution graph" width="100%">
 </picture>
 
 </div>
