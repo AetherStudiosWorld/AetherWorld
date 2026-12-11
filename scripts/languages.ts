@@ -1,48 +1,41 @@
-// Draws the three languages I love, side by side in equal columns:
-//   assets/languages-{light,dark}.svg
+// Draws the languages I love and the OS I build on, side by side in equal columns,
+// each with its official logo: assets/languages-{light,dark}.svg
 //
 //   bun scripts/languages.ts
-import { assertFits, brandTone, escapeXml, FONTS, MODES, PALETTES, round, textWidth, writeSvg, type Mode } from "./theme.ts";
+import { logoImage, officialLogo, type LogoName } from "./logos.ts";
+import { assertFits, escapeXml, FONTS, MODES, PALETTES, textWidth, writeSvg, type Mode } from "./theme.ts";
 
-const LANGUAGES = [
-  { name: "TypeScript", icon: "typescript", note: "My main language" },
-  { name: "JavaScript", icon: "javascript", note: "Where it all started" },
-  { name: "Kotlin", icon: "kotlin", note: "A joy to write" },
-] as const;
+const ITEMS: { name: string; logo: LogoName; note: string }[] = [
+  { name: "TypeScript", logo: "typescript", note: "My main language" },
+  { name: "JavaScript", logo: "javascript", note: "Where it all started" },
+  { name: "Kotlin", logo: "kotlin", note: "A joy to write" },
+  { name: "Fedora", logo: "fedora", note: "The OS I build on" },
+];
 
-const COLUMN = 220;
-const W = COLUMN * LANGUAGES.length;
+const COLUMN = 190;
+const W = COLUMN * ITEMS.length;
 const H = 150;
-const LOGO = 44;
+const LOGO = 48;
 
-async function fetchIcon(slug: string) {
-  const svg = await (await fetch(`https://cdn.simpleicons.org/${slug}`)).text();
-  const path = svg.match(/<path[^>]* d="([^"]+)"/)?.[1];
-  const color = svg.match(/fill="(#[0-9A-Fa-f]{6})"/)?.[1];
-  if (!path || !color) throw new Error(`Couldn't read the "${slug}" icon`);
-  return { path, color };
-}
-
-function row(mode: Mode, icons: { path: string; color: string }[]) {
+function row(mode: Mode, logos: string[]) {
   const p = PALETTES[mode];
-  const columns = LANGUAGES.map((language, i) => {
-    assertFits(language.name, textWidth(language.name, 22, "serif"), COLUMN - 24);
-    assertFits(language.note, textWidth(language.note, 13), COLUMN - 24);
+  const columns = ITEMS.map((item, i) => {
+    assertFits(item.name, textWidth(item.name, 22, "serif"), COLUMN - 20);
+    assertFits(item.note, textWidth(item.note, 13), COLUMN - 20);
     const cx = COLUMN * i + COLUMN / 2;
-    const icon = icons[i]!;
-    return `<g class="col" style="animation-delay:${i * 120}ms">
-<path transform="translate(${cx - LOGO / 2} 18) scale(${round(LOGO / 24)})" d="${icon.path}" fill="${brandTone(icon.color, mode)}"/>
-<text x="${cx}" y="98" font-family="${FONTS.serif}" font-size="22" fill="${p.text}" text-anchor="middle">${escapeXml(language.name)}</text>
-<text x="${cx}" y="122" font-family="${FONTS.sans}" font-size="13" fill="${p.muted}" text-anchor="middle">${escapeXml(language.note)}</text>
+    return `<g class="col" style="animation-delay:${i * 110}ms">
+${logoImage(logos[i]!, cx - LOGO / 2, 16, LOGO)}
+<text x="${cx}" y="98" font-family="${FONTS.serif}" font-size="22" fill="${p.text}" text-anchor="middle">${escapeXml(item.name)}</text>
+<text x="${cx}" y="122" font-family="${FONTS.sans}" font-size="13" fill="${p.muted}" text-anchor="middle">${escapeXml(item.note)}</text>
 </g>`;
   }).join("\n");
 
   // thin dividers between the columns
-  const dividers = LANGUAGES.slice(1)
+  const dividers = ITEMS.slice(1)
     .map((_, i) => `<line x1="${COLUMN * (i + 1)}" x2="${COLUMN * (i + 1)}" y1="30" y2="${H - 30}" stroke="${p.border}"/>`)
     .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${LANGUAGES.map((l) => l.name).join(", ")}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${ITEMS.map((item) => item.name).join(", ")}">
 <style>
   .col { animation: rise .5s ease-out backwards; }
   @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
@@ -52,5 +45,5 @@ ${columns}
 </svg>`;
 }
 
-const icons = await Promise.all(LANGUAGES.map((l) => fetchIcon(l.icon)));
-for (const mode of MODES) await writeSvg(`assets/languages-${mode}.svg`, row(mode, icons));
+const logos = await Promise.all(ITEMS.map((item) => officialLogo(item.logo)));
+for (const mode of MODES) await writeSvg(`assets/languages-${mode}.svg`, row(mode, logos));

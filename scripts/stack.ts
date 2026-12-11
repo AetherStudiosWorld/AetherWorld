@@ -5,6 +5,7 @@
 // render without any service. Brand colours are kept but toned down to fit the palette.
 //
 //   bun scripts/stack.ts
+import { logoImage, officialLogo, type LogoName } from "./logos.ts";
 import { assertFits, brandTone, escapeXml, FONTS, MODES, PALETTES, round, textWidth, writeSvg, type Mode } from "./theme.ts";
 
 // ---------- Data ----------
@@ -22,7 +23,8 @@ interface Section {
 interface Language {
   id: string;
   name: string;
-  icon: string;
+  /** Official full-colour logo for the header */
+  logo: LogoName;
   tagline: string;
   sections: Section[];
 }
@@ -38,7 +40,7 @@ const LANGUAGES: Language[] = [
   {
     id: "typescript",
     name: "TypeScript",
-    icon: "typescript",
+    logo: "typescript",
     tagline: "My main language, on every platform",
     sections: [
       { title: "Web", items: techs("Angular:angular", "React:react", "Next.js:nextdotjs", "Remix:remix", "Vue:vuedotjs", "Nuxt:nuxt", "Svelte:svelte", "SolidJS:solid", "Qwik:qwik", "Astro:astro") },
@@ -56,7 +58,7 @@ const LANGUAGES: Language[] = [
   {
     id: "javascript",
     name: "JavaScript",
-    icon: "javascript",
+    logo: "javascript",
     tagline: "The language of the web, and where it all started",
     sections: [
       { title: "Libraries", items: techs("jQuery:jquery", "Three.js:threedotjs", "D3:d3", "Chart.js:chartdotjs", "Alpine.js:alpinedotjs", "Socket.IO:socketdotio", "Lodash:lodash") },
@@ -67,7 +69,7 @@ const LANGUAGES: Language[] = [
   {
     id: "kotlin",
     name: "Kotlin",
-    icon: "kotlin",
+    logo: "kotlin",
     tagline: "Concise, safe and a joy to write",
     sections: [
       { title: "Android", items: techs("Android:android", "Jetpack Compose:jetpackcompose", "Android Studio:androidstudio", "Firebase:firebase") },
@@ -187,15 +189,14 @@ async function fetchIcon(slug: string): Promise<Icon> {
 }
 
 async function loadIcons() {
-  const slugs = new Set(LANGUAGES.flatMap((l) => [l.icon, ...l.sections.flatMap((s) => s.items.map((i) => i.icon))]));
+  const slugs = new Set(LANGUAGES.flatMap((l) => l.sections.flatMap((s) => s.items.map((i) => i.icon))));
   return new Map(await Promise.all([...slugs].map(async (slug) => [slug, await fetchIcon(slug)] as const)));
 }
 
 // ---------- Drawing ----------
-function card(language: Language, mode: Mode, icons: Map<string, Icon>) {
+function card(language: Language, mode: Mode, icons: Map<string, Icon>, logo: string) {
   const p = PALETTES[mode];
   const { chips, labels, height } = layout(language);
-  const logo = icons.get(language.icon)!;
   const count = language.sections.reduce((n, s) => n + s.items.length, 0);
   const countLabel = `${count} FRAMEWORKS & TOOLS`;
   assertFits(language.name, textWidth(language.name, 28, "serif"), CHIPS_W);
@@ -226,7 +227,7 @@ function card(language: Language, mode: Mode, icons: Map<string, Icon>) {
   @keyframes rise { from { opacity: 0; transform: translateY(5px); } }
 </style>
 <rect x="0.5" y="0.5" width="${W - 1}" height="${height - 1}" rx="18" fill="${p.background}" stroke="${p.border}"/>
-<path transform="translate(${CX - LOGO / 2} ${PAD}) scale(${round(LOGO / 24)})" d="${logo.path}" fill="${brandTone(logo.color, mode)}"/>
+${logoImage(logo, CX - LOGO / 2, PAD, LOGO)}
 <g text-anchor="middle">
   <text x="${CX}" y="${HEADER.name}" font-family="${FONTS.serif}" font-size="28" fill="${p.text}">${language.name}</text>
   <text x="${CX}" y="${HEADER.tagline}" font-family="${FONTS.sans}" font-size="14" fill="${p.muted}">${escapeXml(language.tagline)}</text>
@@ -240,5 +241,6 @@ ${chipMarkup}
 
 const icons = await loadIcons();
 for (const language of LANGUAGES) {
-  for (const mode of MODES) await writeSvg(`assets/stack-${language.id}-${mode}.svg`, card(language, mode, icons));
+  const logo = await officialLogo(language.logo);
+  for (const mode of MODES) await writeSvg(`assets/stack-${language.id}-${mode}.svg`, card(language, mode, icons, logo));
 }

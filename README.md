@@ -28,8 +28,8 @@ Right now I'm building **[Winter Night](https://github.com/Veyro-Studios-World/S
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg?v=23502394">
-  <img src="assets/languages-light.svg?v=e0019287" alt="TypeScript: my main language. JavaScript: where it all started. Kotlin: a joy to write." width="660">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg?v=02c8eb55">
+  <img src="assets/languages-light.svg?v=9656ced8" alt="TypeScript: my main language. JavaScript: where it all started. Kotlin: a joy to write. Fedora: the OS I build on." width="760">
 </picture>
 
 </div>
@@ -39,18 +39,18 @@ Right now I'm building **[Winter Night](https://github.com/Veyro-Studios-World/S
 ## Languages & frameworks
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-typescript-dark.svg?v=00977c87">
-  <img src="assets/stack-typescript-light.svg?v=408853d2" alt="TypeScript: Angular, React, Next.js, Remix, Vue, Nuxt, Svelte, SolidJS, Qwik, Astro, React Native, Expo, Ionic, Capacitor, Electron, Tauri, NestJS, Express, Fastify, Hono, tRPC, GraphQL, Apollo, Prisma, Drizzle, TypeORM, Zod, Tailwind CSS, MUI, Chakra UI, shadcn/ui, Redux, TanStack Query, React Hook Form, Framer Motion, Node.js, Bun, Deno, Vite, Vitest, Jest, Storybook, Nx, Turborepo" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-typescript-dark.svg?v=4329e462">
+  <img src="assets/stack-typescript-light.svg?v=f482a645" alt="TypeScript: Angular, React, Next.js, Remix, Vue, Nuxt, Svelte, SolidJS, Qwik, Astro, React Native, Expo, Ionic, Capacitor, Electron, Tauri, NestJS, Express, Fastify, Hono, tRPC, GraphQL, Apollo, Prisma, Drizzle, TypeORM, Zod, Tailwind CSS, MUI, Chakra UI, shadcn/ui, Redux, TanStack Query, React Hook Form, Framer Motion, Node.js, Bun, Deno, Vite, Vitest, Jest, Storybook, Nx, Turborepo" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-javascript-dark.svg?v=cff836b0">
-  <img src="assets/stack-javascript-light.svg?v=ab55626f" alt="JavaScript: jQuery, Three.js, D3, Chart.js, Alpine.js, Socket.IO, Lodash, Node.js, Express, npm, pnpm, Yarn, Webpack, Babel, Vite, ESLint, Prettier, Mocha, Jest" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-javascript-dark.svg?v=3fc7fe37">
+  <img src="assets/stack-javascript-light.svg?v=87e71a84" alt="JavaScript: jQuery, Three.js, D3, Chart.js, Alpine.js, Socket.IO, Lodash, Node.js, Express, npm, pnpm, Yarn, Webpack, Babel, Vite, ESLint, Prettier, Mocha, Jest" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-kotlin-dark.svg?v=a1858c45">
-  <img src="assets/stack-kotlin-light.svg?v=e19e03f1" alt="Kotlin: Android, Jetpack Compose, Android Studio, Firebase, Kotlin Multiplatform, Compose Multiplatform, Ktor, Spring Boot, Gradle, IntelliJ IDEA, JUnit 5, SQLite" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-kotlin-dark.svg?v=0a47c05e">
+  <img src="assets/stack-kotlin-light.svg?v=8a2bef1e" alt="Kotlin: Android, Jetpack Compose, Android Studio, Firebase, Kotlin Multiplatform, Compose Multiplatform, Ktor, Spring Boot, Gradle, IntelliJ IDEA, JUnit 5, SQLite" width="100%">
 </picture>
 
 </div>
