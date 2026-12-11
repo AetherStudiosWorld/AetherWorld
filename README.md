@@ -7,9 +7,9 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=Lora&weight=500&size=22&duration=3200&pause=1000&color=C96442&center=true&vCenter=true&width=640&height=44&lines=Hi%2C+I'm+Veyro-Studios;TypeScript+on+every+platform;Angular%2C+React%2C+React+Native%2C+Expo;And+Kotlin%2C+because+it's+a+joy;Make+it+work%2C+then+make+it+beautiful" alt="Hi, I'm Veyro-Studios. TypeScript on every platform.">
 
-<a href="https://github.com/Veyro-World"><img src="https://komarev.com/ghpvc/?username=Veyro-World&label=profile%20views&color=c96442&style=flat" alt="Profile views"></a>
-<a href="https://github.com/Veyro-World?tab=followers"><img src="https://img.shields.io/github/followers/Veyro-World?label=followers&color=d4a27f&style=flat" alt="Followers"></a>
-<a href="https://github.com/Veyro-World?tab=repositories"><img src="https://img.shields.io/github/stars/Veyro-World?label=stars&color=8b8778&style=flat" alt="Stars"></a>
+<a href="https://github.com/AetherStudiosWorld"><img src="https://komarev.com/ghpvc/?username=AetherStudiosWorld&label=profile%20views&color=c96442&style=flat" alt="Profile views"></a>
+<a href="https://github.com/AetherStudiosWorld?tab=followers"><img src="https://img.shields.io/github/followers/AetherStudiosWorld?label=followers&color=d4a27f&style=flat" alt="Followers"></a>
+<a href="https://github.com/AetherStudiosWorld?tab=repositories"><img src="https://img.shields.io/github/stars/AetherStudiosWorld?label=stars&color=8b8778&style=flat" alt="Stars"></a>
 
 </div>
 
@@ -23,7 +23,7 @@ desktop apps with Electron, and fast servers with Node.js.
 
 I care about the details: clean code, calm design and apps that feel good to use.<br>
 When it's not TypeScript or JavaScript, it's Kotlin.<br>
-Right now I'm building **[Winter Night](https://github.com/Veyro-World/Snow-Falling)**, the seasons on your desktop.
+Right now I'm building **[Winter Night](https://github.com/AetherStudiosWorld/Snow-Falling)**, the seasons on your desktop.
 
 <br>
 
@@ -59,17 +59,17 @@ Right now I'm building **[Winter Night](https://github.com/Veyro-World/Snow-Fall
 
 ## Featured project
 
-<a href="https://github.com/Veyro-World/Snow-Falling">
-  <img src="https://raw.githubusercontent.com/Veyro-World/Snow-Falling/main/.github/assets/banner.svg" alt="Winter Night" width="100%">
+<a href="https://github.com/AetherStudiosWorld/Snow-Falling">
+  <img src="https://raw.githubusercontent.com/AetherStudiosWorld/Snow-Falling/main/.github/assets/banner.svg" alt="Winter Night" width="100%">
 </a>
 
-**[Winter Night](https://github.com/Veyro-World/Snow-Falling)** brings the seasons to your desktop.<br>
+**[Winter Night](https://github.com/AetherStudiosWorld/Snow-Falling)** brings the seasons to your desktop.<br>
 Snow settles on your windows, and you can roll snowballs into a snowman.<br>
 <sub>TypeScript · Bun · Electron · Fedora & Windows</sub>
 
-<a href="https://github.com/Veyro-World/Snow-Falling/releases/latest"><img src="https://img.shields.io/github/v/release/Veyro-World/Snow-Falling?label=release&color=c96442&style=flat" alt="Latest release"></a>
-<a href="https://github.com/Veyro-World/Snow-Falling/stargazers"><img src="https://img.shields.io/github/stars/Veyro-World/Snow-Falling?label=stars&color=d4a27f&style=flat" alt="Stars"></a>
-<a href="https://github.com/Veyro-World/Snow-Falling/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-8b8778?style=flat" alt="MIT license"></a>
+<a href="https://github.com/AetherStudiosWorld/Snow-Falling/releases/latest"><img src="https://img.shields.io/github/v/release/AetherStudiosWorld/Snow-Falling?label=release&color=c96442&style=flat" alt="Latest release"></a>
+<a href="https://github.com/AetherStudiosWorld/Snow-Falling/stargazers"><img src="https://img.shields.io/github/stars/AetherStudiosWorld/Snow-Falling?label=stars&color=d4a27f&style=flat" alt="Stars"></a>
+<a href="https://github.com/AetherStudiosWorld/Snow-Falling/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-8b8778?style=flat" alt="MIT license"></a>
 
 </div>
 
@@ -78,22 +78,22 @@ Snow settles on your windows, and you can roll snowballs into a snowman.<br>
 ## GitHub activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Veyro-World/Veyro-World/output/stats-dark.svg">
-  <img src="https://raw.githubusercontent.com/Veyro-World/Veyro-World/output/stats-light.svg" alt="GitHub stats" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AetherStudiosWorld/AetherWorld/output/stats-dark.svg">
+  <img src="https://raw.githubusercontent.com/AetherStudiosWorld/AetherWorld/output/stats-light.svg" alt="GitHub stats" width="49%">
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Veyro-World/Veyro-World/output/languages-dark.svg">
-  <img src="https://raw.githubusercontent.com/Veyro-World/Veyro-World/output/languages-light.svg" alt="Most used languages" width="49%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Veyro-World&card_width=880&card_height=200&border_radius=16&background=1F1E1D&border=3A3936&stroke=3A3936&ring=D97757&fire=D97757&currStreakNum=F0EEE6&sideNums=F0EEE6&currStreakLabel=D97757&sideLabels=B7B3A8&dates=7D7A72">
-  <img src="https://streak-stats.demolab.com?user=Veyro-World&card_width=880&card_height=200&border_radius=16&background=FAF9F5&border=E3DFD3&stroke=E3DFD3&ring=C96442&fire=C96442&currStreakNum=1F1E1D&sideNums=1F1E1D&currStreakLabel=C96442&sideLabels=5E5D59&dates=A8A59B" alt="Contribution streak" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AetherStudiosWorld/AetherWorld/output/languages-dark.svg">
+  <img src="https://raw.githubusercontent.com/AetherStudiosWorld/AetherWorld/output/languages-light.svg" alt="Most used languages" width="49%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Veyro-World/Veyro-World/output/snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/Veyro-World/Veyro-World/output/snake-light.svg" alt="A snake eating my contribution graph" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=AetherStudiosWorld&card_width=880&card_height=200&border_radius=16&background=1F1E1D&border=3A3936&stroke=3A3936&ring=D97757&fire=D97757&currStreakNum=F0EEE6&sideNums=F0EEE6&currStreakLabel=D97757&sideLabels=B7B3A8&dates=7D7A72">
+  <img src="https://streak-stats.demolab.com?user=AetherStudiosWorld&card_width=880&card_height=200&border_radius=16&background=FAF9F5&border=E3DFD3&stroke=E3DFD3&ring=C96442&fire=C96442&currStreakNum=1F1E1D&sideNums=1F1E1D&currStreakLabel=C96442&sideLabels=5E5D59&dates=A8A59B" alt="Contribution streak" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AetherStudiosWorld/AetherWorld/output/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/AetherStudiosWorld/AetherWorld/output/snake-light.svg" alt="A snake eating my contribution graph" width="100%">
 </picture>
 
 </div>
