@@ -17,14 +17,19 @@
 
 ## About me
 
-I build calm, fast and well-made apps with TypeScript<br>
-for the web, phones, the desktop and the server, and I write Kotlin too.
+I'm **Veyro-Studios**, a developer who loves building with TypeScript everywhere:<br>
+web apps with Angular and React, mobile apps with React Native and Expo,<br>
+desktop apps with Electron, and fast servers with Node.js.
+
+I care about the details: clean code, calm design and apps that feel good to use.<br>
+When it's not TypeScript or JavaScript, it's Kotlin.<br>
+Right now I'm building **[Winter Night](https://github.com/Veyro-Studios-World/Snow-Falling)**, the seasons on your desktop.
 
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg?v=4abfb67c">
-  <img src="assets/about-light.svg?v=cd8f4442" alt="me.ts: a TypeScript object describing me. Loves TypeScript, JavaScript and Kotlin; builds for web (Angular, React, Next.js, Vue, Svelte), mobile (React Native, Expo, Jetpack Compose), desktop (Electron, Tauri) and server (Node.js, NestJS, Express, Ktor). Motto: make it work, then make it beautiful." width="563">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg?v=23502394">
+  <img src="assets/languages-light.svg?v=e0019287" alt="TypeScript: my main language. JavaScript: where it all started. Kotlin: a joy to write." width="660">
 </picture>
 
 </div>
@@ -34,8 +39,8 @@ for the web, phones, the desktop and the server, and I write Kotlin too.
 ## Languages & frameworks
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-typescript-dark.svg?v=52581f40">
-  <img src="assets/stack-typescript-light.svg?v=56696c8f" alt="TypeScript: Angular, React, Next.js, Remix, Vue, Nuxt, Svelte, SolidJS, Qwik, Astro, React Native, Expo, Ionic, Capacitor, Electron, Tauri, NestJS, Express, Fastify, Hono, tRPC, GraphQL, Apollo, Prisma, Drizzle, TypeORM, Zod, Tailwind CSS, MUI, Chakra UI, shadcn/ui, Redux, TanStack Query, React Hook Form, Framer Motion, Node.js, Bun, Deno, Vite, Vitest, Jest, Storybook, Nx, Turborepo" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-typescript-dark.svg?v=00977c87">
+  <img src="assets/stack-typescript-light.svg?v=408853d2" alt="TypeScript: Angular, React, Next.js, Remix, Vue, Nuxt, Svelte, SolidJS, Qwik, Astro, React Native, Expo, Ionic, Capacitor, Electron, Tauri, NestJS, Express, Fastify, Hono, tRPC, GraphQL, Apollo, Prisma, Drizzle, TypeORM, Zod, Tailwind CSS, MUI, Chakra UI, shadcn/ui, Redux, TanStack Query, React Hook Form, Framer Motion, Node.js, Bun, Deno, Vite, Vitest, Jest, Storybook, Nx, Turborepo" width="100%">
 </picture>
 
 <picture>
