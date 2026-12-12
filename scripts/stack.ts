@@ -5,8 +5,8 @@
 // render without any service. Brand colours are kept but toned down to fit the palette.
 //
 //   bun scripts/stack.ts
-import { logoImage, officialLogo, type LogoName } from "./logos.ts";
-import { assertFits, brandTone, escapeXml, FONTS, MODES, PALETTES, round, textWidth, writeSvg, type Mode } from "./theme.ts";
+import { roundedLogo, officialLogo, type Logo, type LogoName } from "./logos.ts";
+import { assertFits, brandTone, escapeXml, fontStyle, MODES, PALETTES, round, textWidth, writeSvg, type Mode } from "./theme.ts";
 
 // ---------- Data ----------
 interface Tech {
@@ -87,12 +87,12 @@ const W = 880;
 const CX = W / 2;
 const PAD = 32;
 const CHIPS_W = W - 2 * PAD;
-const LOGO = 36;
+const LOGO = 40;
 const CHIP_H = 30;
 const CHIP_PAD = 12;
 const ICON = 14;
 const ICON_GAP = 7;
-const FONT_SIZE = 12.5;
+const FONT_SIZE = 12;
 const GAP_X = 7;
 const GAP_Y = 8;
 const LABEL_H = 24;
@@ -101,12 +101,7 @@ const SECTION_GAP = 22;
 const HEADER = { name: PAD + LOGO + 34, tagline: PAD + LOGO + 56, count: PAD + LOGO + 78, divider: PAD + LOGO + 96 };
 const SECTIONS_TOP = HEADER.divider + SECTION_GAP;
 
-/**
- * Room for a chip's label. Real fonts (Segoe UI, DejaVu, Noto, Cantarell…) measured about
- * 10% narrower than the safe estimate, so chips use 92% of it: snug, but never too tight.
- * The label is centred in this room, so whatever the font, it sits evenly in the chip.
- */
-const labelWidth = (tech: Tech) => textWidth(tech.name, FONT_SIZE) * 0.92;
+const labelWidth = (tech: Tech) => textWidth(tech.name, FONT_SIZE);
 const chipWidth = (tech: Tech) => Math.ceil(CHIP_PAD + ICON + ICON_GAP + labelWidth(tech) + CHIP_PAD);
 
 /** Splits widths into rows no wider than `limit`, filling each row as far as it goes */
@@ -194,18 +189,18 @@ async function loadIcons() {
 }
 
 // ---------- Drawing ----------
-function card(language: Language, mode: Mode, icons: Map<string, Icon>, logo: string) {
+function card(language: Language, mode: Mode, icons: Map<string, Icon>, logo: Logo) {
   const p = PALETTES[mode];
   const { chips, labels, height } = layout(language);
   const count = language.sections.reduce((n, s) => n + s.items.length, 0);
   const countLabel = `${count} FRAMEWORKS & TOOLS`;
-  assertFits(language.name, textWidth(language.name, 28, "serif"), CHIPS_W);
+  assertFits(language.name, textWidth(language.name, 28), CHIPS_W);
   assertFits(language.tagline, textWidth(language.tagline, 14), CHIPS_W);
 
   const sectionLabels = labels
     .map(
       (l, i) => `${i ? `<line x1="${PAD}" x2="${W - PAD}" y1="${l.y - SECTION_GAP / 2}" y2="${l.y - SECTION_GAP / 2}" stroke="${p.border}"/>` : ""}
-<text x="${CX}" y="${l.y + 12}" font-family="${FONTS.sans}" font-size="11" font-weight="600" letter-spacing="1.6" fill="${p.faint}" text-anchor="middle">${escapeXml(l.title.toUpperCase())}</text>`,
+<text x="${CX}" y="${l.y + 12}" font-size="11" letter-spacing="1.6" fill="${p.faint}" text-anchor="middle">${escapeXml(l.title.toUpperCase())}</text>`,
     )
     .join("\n");
 
@@ -215,23 +210,24 @@ function card(language: Language, mode: Mode, icons: Map<string, Icon>, logo: st
       return `<g class="chip" style="animation-delay:${i * 18}ms" transform="translate(${c.x} ${c.y})">
 <rect x="0.5" y="0.5" width="${c.w - 1}" height="${CHIP_H - 1}" rx="${CHIP_H / 2}" fill="${p.surface}" stroke="${p.border}"/>
 <path transform="translate(${CHIP_PAD} ${(CHIP_H - ICON) / 2}) scale(${round(ICON / 24)})" d="${icon.path}" fill="${brandTone(icon.color, mode)}"/>
-<text x="${round(CHIP_PAD + ICON + ICON_GAP + labelWidth(c.tech) / 2)}" y="${CHIP_H / 2 + 4.3}" font-family="${FONTS.sans}" font-size="${FONT_SIZE}" fill="${p.text}" text-anchor="middle">${escapeXml(c.tech.name)}</text>
+<text x="${round(CHIP_PAD + ICON + ICON_GAP + labelWidth(c.tech) / 2)}" y="${CHIP_H / 2 + 4.3}" font-size="${FONT_SIZE}" fill="${p.text}" text-anchor="middle">${escapeXml(c.tech.name)}</text>
 </g>`;
     })
     .join("\n");
 
   const names = language.sections.flatMap((s) => s.items.map((i) => i.name));
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${height}" width="${W}" height="${height}" role="img" aria-label="${escapeXml(`${language.name}: ${names.join(", ")}`)}">
+${fontStyle}
 <style>
   .chip { animation: rise .45s ease-out backwards; }
   @keyframes rise { from { opacity: 0; transform: translateY(5px); } }
 </style>
 <rect x="0.5" y="0.5" width="${W - 1}" height="${height - 1}" rx="18" fill="${p.background}" stroke="${p.border}"/>
-${logoImage(logo, CX - LOGO / 2, PAD, LOGO)}
+${roundedLogo(logo, CX - LOGO / 2, PAD, LOGO)}
 <g text-anchor="middle">
-  <text x="${CX}" y="${HEADER.name}" font-family="${FONTS.serif}" font-size="28" fill="${p.text}">${language.name}</text>
-  <text x="${CX}" y="${HEADER.tagline}" font-family="${FONTS.sans}" font-size="14" fill="${p.muted}">${escapeXml(language.tagline)}</text>
-  <text x="${CX}" y="${HEADER.count}" font-family="${FONTS.sans}" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="${p.accent}">${escapeXml(countLabel)}</text>
+  <text x="${CX}" y="${HEADER.name}" font-size="28" fill="${p.text}">${language.name}</text>
+  <text x="${CX}" y="${HEADER.tagline}" font-size="14" fill="${p.muted}">${escapeXml(language.tagline)}</text>
+  <text x="${CX}" y="${HEADER.count}" font-size="10.5" letter-spacing="1.6" fill="${p.accent}">${escapeXml(countLabel)}</text>
 </g>
 <line x1="${PAD}" x2="${W - PAD}" y1="${HEADER.divider}" y2="${HEADER.divider}" stroke="${p.border}"/>
 ${sectionLabels}

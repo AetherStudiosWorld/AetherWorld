@@ -1,5 +1,5 @@
 // Shared look for every generated image: a warm, calm palette (ivory, clay, kraft),
-// serif headings, and helpers that keep text inside its box.
+// JetBrains Mono ExtraBold, and helpers that keep text inside its box.
 
 export type Mode = "light" | "dark";
 
@@ -48,29 +48,29 @@ export const PALETTES: Record<Mode, Palette> = {
 
 export const MODES: readonly Mode[] = ["light", "dark"];
 
-export const FONTS = {
-  serif: "Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'DejaVu Serif', serif",
-  sans: "system-ui, -apple-system, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif",
-  mono: "ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace",
-} as const;
+// ---------- Font ----------
+// JetBrains Mono ExtraBold (SIL Open Font License, see assets/fonts/OFL.txt). GitHub shows
+// SVGs as plain images, which can't load fonts, so the font is embedded in every file:
+// the text looks the same everywhere, installed or not.
+const FONT_FILE = new URL("../assets/fonts/jetbrains-mono-800.woff2", import.meta.url);
+const fontData = Buffer.from(await Bun.file(FONT_FILE).arrayBuffer()).toString("base64");
 
-/**
- * Upper bound for the width of a line of text, in px.
- *
- * SVG images can't measure text and the font differs per viewer (Georgia on macOS and
- * Windows, DejaVu on Linux, which is wider), so this errs on the wide side: if a label
- * fits by this estimate, it fits everywhere.
- */
-export function textWidth(text: string, fontSize: number, font: keyof typeof FONTS = "sans") {
-  const em = font === "mono" ? 0.62 : font === "serif" ? 0.6 : 0.58;
-  let units = 0;
-  for (const ch of text) {
-    if (/[ilI.,:;'|!]/.test(ch)) units += 0.45;
-    else if (/[mwMW@]/.test(ch)) units += 1.35;
-    else if (/[A-Z0-9]/.test(ch)) units += 1.12;
-    else units += 1;
-  }
-  return units * em * fontSize;
+export const FONT = "'JBM ExtraBold', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace";
+
+/** Goes first in an SVG: the embedded font, applied to all of its text */
+export const fontStyle = `<style>
+@font-face { font-family: 'JBM ExtraBold'; font-weight: 800; src: url(data:font/woff2;base64,${fontData}) format('woff2'); }
+text { font-family: ${FONT}; font-weight: 800; }
+</style>`;
+
+/** Width of a line of text in px. Exact: every JetBrains Mono character is 0.6 em wide. */
+export const textWidth = (text: string, fontSize: number, letterSpacing = 0) =>
+  [...text].length * (0.6 * fontSize + letterSpacing);
+
+/** Shortens text with "…" when it's wider than `maxWidth` */
+export function ellipsize(text: string, fontSize: number, maxWidth: number) {
+  const room = Math.floor(maxWidth / (0.6 * fontSize));
+  return [...text].length <= room ? text : `${[...text].slice(0, room - 1).join("")}…`;
 }
 
 /** Fails the build instead of publishing an image where text spills out of its box */

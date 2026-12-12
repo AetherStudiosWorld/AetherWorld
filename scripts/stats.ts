@@ -1,12 +1,13 @@
 // Draws the stats cards from the GitHub API, in light and dark:
 //   dist/stats-{light,dark}.svg       stars, commits, pull requests, issues, repositories, followers
 //   dist/languages-{light,dark}.svg   most used languages across my repositories
+//   dist/streak-{light,dark}.svg      contributions and streaks over the past year
 //
 // Runs daily in GitHub Actions, so the cards never depend on a third-party service.
 //
 //   GITHUB_TOKEN=… bun scripts/stats.ts      fetch and draw
 //   bun scripts/stats.ts --data api.json     draw from a saved API response
-import { assertFits, escapeXml, FONTS, MODES, PALETTES, textWidth, writeSvg, type Palette } from "./theme.ts";
+import { assertFits, ellipsize, escapeXml, fontStyle, MODES, PALETTES, round, textWidth, writeSvg, type Palette } from "./theme.ts";
 
 const USER = process.env.GITHUB_USER ?? "Khakimov-Studios";
 
@@ -15,7 +16,11 @@ export const QUERY = `query($login: String!) {
     followers { totalCount }
     pullRequests { totalCount }
     issues { totalCount }
-    contributionsCollection { totalCommitContributions restrictedContributionsCount }
+    contributionsCollection {
+      totalCommitContributions
+      restrictedContributionsCount
+      contributionCalendar { totalContributions weeks { contributionDays { contributionCount } } }
+    }
     repositories(ownerAffiliations: OWNER, isFork: false, first: 100) {
       totalCount
       nodes {
@@ -32,7 +37,11 @@ interface User {
   followers: { totalCount: number };
   pullRequests: { totalCount: number };
   issues: { totalCount: number };
-  contributionsCollection: { totalCommitContributions: number; restrictedContributionsCount: number };
+  contributionsCollection: {
+    totalCommitContributions: number;
+    restrictedContributionsCount: number;
+    contributionCalendar: { totalContributions: number; weeks: { contributionDays: { contributionCount: number }[] }[] };
+  };
   repositories: {
     totalCount: number;
     nodes: { stargazerCount: number; languages: { edges: { size: number; node: { name: string } }[] } }[];
@@ -69,8 +78,9 @@ const PAD = 28;
 const compact = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(n));
 
 function card(p: Palette, title: string, body: string) {
-  assertFits(title, textWidth(title, 20, "serif"), W - 2 * PAD);
+  assertFits(title, textWidth(title, 20), W - 2 * PAD);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escapeXml(title)}">
+${fontStyle}
 <style>
   .row { animation: rise .5s ease-out backwards; }
   .bar { animation: grow 1s ease-out backwards; transform-origin: ${PAD}px 0; }
@@ -78,7 +88,7 @@ function card(p: Palette, title: string, body: string) {
   @keyframes grow { from { transform: scaleX(0); } }
 </style>
 <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="${p.background}" stroke="${p.border}"/>
-<text x="${W / 2}" y="${PAD + 18}" font-family="${FONTS.serif}" font-size="20" fill="${p.text}" text-anchor="middle">${escapeXml(title)}</text>
+<text x="${W / 2}" y="${PAD + 18}" font-size="20" fill="${p.text}" text-anchor="middle">${escapeXml(title)}</text>
 ${body}
 </svg>`;
 }
@@ -109,8 +119,8 @@ function statsCard(p: Palette, user: User) {
       assertFits(label, 28 + textWidth(label, 14) + 16 + textWidth(compact(value), 14), W - 2 * PAD);
       return `<g class="row" style="animation-delay:${i * 90}ms" transform="translate(${PAD} ${78 + i * 22})">
 <path d="${ICONS[icon]}" transform="translate(0 -12)" fill="none" stroke="${p.accent}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="28" font-family="${FONTS.sans}" font-size="14" fill="${p.muted}">${label}</text>
-<text x="${W - 2 * PAD}" font-family="${FONTS.sans}" font-size="14" font-weight="600" fill="${p.text}" text-anchor="end">${compact(value)}</text>
+<text x="28" font-size="14" fill="${p.muted}">${label}</text>
+<text x="${W - 2 * PAD}" font-size="14" fill="${p.text}" text-anchor="end">${compact(value)}</text>
 </g>`;
     })
     .join("\n");
@@ -124,7 +134,7 @@ function languagesCard(p: Palette, user: User) {
   }
   const sum = [...totals.values()].reduce((a, b) => a + b, 0);
   const top = [...totals].sort((a, b) => b[1] - a[1]).slice(0, 6);
-  if (!sum) return card(p, "Most used languages", `<text x="${PAD}" y="90" font-family="${FONTS.sans}" font-size="14" fill="${p.muted}">No code yet</text>`);
+  if (!sum) return card(p, "Most used languages", `<text x="${PAD}" y="90" font-size="14" fill="${p.muted}">No code yet</text>`);
 
   const barW = W - 2 * PAD;
   let x = PAD;
@@ -141,15 +151,15 @@ function languagesCard(p: Palette, user: User) {
   const legend = top
     .map(([name, size], i) => {
       const percent = `${((size / sum) * 100).toFixed(1)}%`;
-      assertFits(name, 18 + textWidth(name, 14) + 12 + textWidth(percent, 13), columnW - 16);
+      const label = ellipsize(name, 13, columnW - 16 - 18 - 12 - textWidth(percent, 12));
       // an odd one out on the last row sits in the middle instead of on the left
       const alone = i === top.length - 1 && i % 2 === 0;
       const lx = alone ? PAD + columnW / 2 : PAD + (i % 2) * columnW;
       const ly = 112 + Math.floor(i / 2) * 28;
       return `<g class="row" style="animation-delay:${200 + i * 90}ms" transform="translate(${lx} ${ly})">
 <circle cx="5" cy="-5" r="5" fill="${p.series[i]}"/>
-<text x="18" font-family="${FONTS.sans}" font-size="14" fill="${p.text}">${escapeXml(name)}</text>
-<text x="${columnW - 16}" font-family="${FONTS.sans}" font-size="13" fill="${p.muted}" text-anchor="end">${percent}</text>
+<text x="18" font-size="13" fill="${p.text}">${escapeXml(label)}</text>
+<text x="${columnW - 16}" font-size="12" fill="${p.muted}" text-anchor="end">${percent}</text>
 </g>`;
     })
     .join("\n");
@@ -160,8 +170,55 @@ function languagesCard(p: Palette, user: User) {
   return card(p, "Most used languages", `${bar}\n${legend}`);
 }
 
+// ---------- Streak ----------
+const STREAK_W = 880;
+const STREAK_H = 170;
+
+/** Streaks over the past year, in days. A day that's still empty today doesn't break one. */
+function streaks(days: number[]) {
+  let longest = 0;
+  let run = 0;
+  for (const count of days) {
+    run = count > 0 ? run + 1 : 0;
+    longest = Math.max(longest, run);
+  }
+  const settled = days.at(-1) === 0 ? days.slice(0, -1) : days;
+  const current = settled.length - 1 - settled.findLastIndex((count) => count === 0);
+  return { current, longest };
+}
+
+function streakCard(p: Palette, user: User) {
+  const calendar = user.contributionsCollection.contributionCalendar;
+  const { current, longest } = streaks(calendar.weeks.flatMap((w) => w.contributionDays.map((d) => d.contributionCount)));
+  const days = (n: number) => `${n} ${n === 1 ? "day" : "days"}`;
+  const columns = [
+    { value: compact(calendar.totalContributions), label: "Contributions", color: p.text },
+    { value: days(current), label: "Current streak", color: p.accent },
+    { value: days(longest), label: "Longest streak", color: p.text },
+  ];
+  const columnW = STREAK_W / columns.length;
+  const body = columns
+    .map(({ value, label, color }, i) => {
+      assertFits(value, textWidth(value, 34), columnW - 32);
+      const cx = round(columnW * (i + 0.5));
+      const divider = i ? `<line x1="${round(columnW * i)}" x2="${round(columnW * i)}" y1="40" y2="${STREAK_H - 40}" stroke="${p.border}"/>` : "";
+      return `${divider}<text x="${cx}" y="80" font-size="34" fill="${color}">${value}</text>
+<text x="${cx}" y="108" font-size="14" fill="${p.muted}">${label}</text>
+<text x="${cx}" y="128" font-size="11" fill="${p.faint}">past year</text>`;
+    })
+    .join("\n");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${STREAK_W} ${STREAK_H}" width="${STREAK_W}" height="${STREAK_H}" role="img" aria-label="Contribution streak">
+${fontStyle}
+<rect x="0.5" y="0.5" width="${STREAK_W - 1}" height="${STREAK_H - 1}" rx="16" fill="${p.background}" stroke="${p.border}"/>
+<g text-anchor="middle">
+${body}
+</g>
+</svg>`;
+}
+
 const user = await loadUser();
 for (const mode of MODES) {
   await writeSvg(`dist/stats-${mode}.svg`, statsCard(PALETTES[mode], user));
   await writeSvg(`dist/languages-${mode}.svg`, languagesCard(PALETTES[mode], user));
+  await writeSvg(`dist/streak-${mode}.svg`, streakCard(PALETTES[mode], user));
 }
