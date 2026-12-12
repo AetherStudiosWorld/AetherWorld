@@ -1,15 +1,15 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=a767931b">
-  <img src="assets/banner-light.svg?v=012406f5" alt="Hello, I'm AetherWorld: TypeScript, JavaScript and Kotlin developer" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=27f615af">
+  <img src="assets/banner-light.svg?v=7bfc20ef" alt="Hello, I'm Aether-Studios: TypeScript, JavaScript and Kotlin developer" width="100%">
 </picture>
 
-<img src="https://readme-typing-svg.demolab.com?font=Lora&weight=500&size=22&duration=3200&pause=1000&color=C96442&center=true&vCenter=true&width=640&height=44&lines=Hi%2C+I'm+AetherWorld;TypeScript+on+every+platform;Angular%2C+React%2C+React+Native%2C+Expo;And+Kotlin%2C+because+it's+a+joy;Make+it+work%2C+then+make+it+beautiful" alt="Hi, I'm AetherWorld. TypeScript on every platform.">
+<img src="https://readme-typing-svg.demolab.com?font=Lora&weight=500&size=22&duration=3200&pause=1000&color=C96442&center=true&vCenter=true&width=640&height=44&lines=Hi%2C+I'm+Aether-Studios;TypeScript+on+every+platform;Angular%2C+React%2C+React+Native%2C+Expo;And+Kotlin%2C+because+it's+a+joy;Make+it+work%2C+then+make+it+beautiful" alt="Hi, I'm Aether-Studios. TypeScript on every platform.">
 
-<a href="https://github.com/AetherStudiosWorld"><img src="https://komarev.com/ghpvc/?username=AetherStudiosWorld&label=profile%20views&color=c96442&style=flat" alt="Profile views"></a>
-<a href="https://github.com/AetherStudiosWorld?tab=followers"><img src="https://img.shields.io/github/followers/AetherStudiosWorld?label=followers&color=d4a27f&style=flat" alt="Followers"></a>
-<a href="https://github.com/AetherStudiosWorld?tab=repositories"><img src="https://img.shields.io/github/stars/AetherStudiosWorld?label=stars&color=8b8778&style=flat" alt="Stars"></a>
+<a href="https://github.com/Khakimov-Studios"><img src="https://komarev.com/ghpvc/?username=Khakimov-Studios&label=profile%20views&color=c96442&style=flat" alt="Profile views"></a>
+<a href="https://github.com/Khakimov-Studios?tab=followers"><img src="https://img.shields.io/github/followers/Khakimov-Studios?label=followers&color=d4a27f&style=flat" alt="Followers"></a>
+<a href="https://github.com/Khakimov-Studios?tab=repositories"><img src="https://img.shields.io/github/stars/Khakimov-Studios?label=stars&color=8b8778&style=flat" alt="Stars"></a>
 
 </div>
 
@@ -17,13 +17,13 @@
 
 ## About me
 
-I'm **AetherWorld**, a developer who loves building with TypeScript everywhere:<br>
+I'm **Aether-Studios**, a developer who loves building with TypeScript everywhere:<br>
 web apps with Angular and React, mobile apps with React Native and Expo,<br>
 desktop apps with Electron, and fast servers with Node.js.
 
 I care about the details: clean code, calm design and apps that feel good to use.<br>
 When it's not TypeScript or JavaScript, it's Kotlin.<br>
-Right now I'm building **[Winter Night](https://github.com/AetherStudiosWorld/Snow-Falling)**, the seasons on your desktop.
+Right now I'm building **[Winter Night](https://github.com/Khakimov-Studios/Snow-Falling)**, the seasons on your desktop.
 
 <br>
 
@@ -39,8 +39,8 @@ Right now I'm building **[Winter Night](https://github.com/AetherStudiosWorld/Sn
 ## Languages & frameworks
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-typescript-dark.svg?v=7b9f277f">
-  <img src="assets/stack-typescript-light.svg?v=2186fb94" alt="TypeScript: Angular, React, Next.js, Remix, Vue, Nuxt, Svelte, SolidJS, Qwik, Astro, React Native, Expo, Ionic, Capacitor, Electron, Tauri, NestJS, Express, Fastify, Hono, tRPC, GraphQL, Apollo, Prisma, Drizzle, TypeORM, Zod, Tailwind CSS, MUI, Chakra UI, shadcn/ui, Redux, TanStack Query, React Hook Form, Framer Motion, Node.js, Bun, Deno, Vite, Vitest, Jest, Storybook, Nx, Turborepo" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-typescript-dark.svg?v=4329e462">
+  <img src="assets/stack-typescript-light.svg?v=f482a645" alt="TypeScript: Angular, React, Next.js, Remix, Vue, Nuxt, Svelte, SolidJS, Qwik, Astro, React Native, Expo, Ionic, Capacitor, Electron, Tauri, NestJS, Express, Fastify, Hono, tRPC, GraphQL, Apollo, Prisma, Drizzle, TypeORM, Zod, Tailwind CSS, MUI, Chakra UI, shadcn/ui, Redux, TanStack Query, React Hook Form, Framer Motion, Node.js, Bun, Deno, Vite, Vitest, Jest, Storybook, Nx, Turborepo" width="100%">
 </picture>
 
 <picture>
@@ -59,17 +59,17 @@ Right now I'm building **[Winter Night](https://github.com/AetherStudiosWorld/Sn
 
 ## Featured project
 
-<a href="https://github.com/AetherStudiosWorld/Snow-Falling">
-  <img src="https://raw.githubusercontent.com/AetherStudiosWorld/Snow-Falling/main/.github/assets/banner.svg" alt="Winter Night" width="100%">
+<a href="https://github.com/Khakimov-Studios/Snow-Falling">
+  <img src="https://raw.githubusercontent.com/Khakimov-Studios/Snow-Falling/main/.github/assets/banner.svg" alt="Winter Night" width="100%">
 </a>
 
-**[Winter Night](https://github.com/AetherStudiosWorld/Snow-Falling)** brings the seasons to your desktop.<br>
+**[Winter Night](https://github.com/Khakimov-Studios/Snow-Falling)** brings the seasons to your desktop.<br>
 Snow settles on your windows, and you can roll snowballs into a snowman.<br>
 <sub>TypeScript · Bun · Electron · Fedora & Windows</sub>
 
-<a href="https://github.com/AetherStudiosWorld/Snow-Falling/releases/latest"><img src="https://img.shields.io/github/v/release/AetherStudiosWorld/Snow-Falling?label=release&color=c96442&style=flat" alt="Latest release"></a>
-<a href="https://github.com/AetherStudiosWorld/Snow-Falling/stargazers"><img src="https://img.shields.io/github/stars/AetherStudiosWorld/Snow-Falling?label=stars&color=d4a27f&style=flat" alt="Stars"></a>
-<a href="https://github.com/AetherStudiosWorld/Snow-Falling/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-8b8778?style=flat" alt="MIT license"></a>
+<a href="https://github.com/Khakimov-Studios/Snow-Falling/releases/latest"><img src="https://img.shields.io/github/v/release/Khakimov-Studios/Snow-Falling?label=release&color=c96442&style=flat" alt="Latest release"></a>
+<a href="https://github.com/Khakimov-Studios/Snow-Falling/stargazers"><img src="https://img.shields.io/github/stars/Khakimov-Studios/Snow-Falling?label=stars&color=d4a27f&style=flat" alt="Stars"></a>
+<a href="https://github.com/Khakimov-Studios/Snow-Falling/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-8b8778?style=flat" alt="MIT license"></a>
 
 </div>
 
@@ -78,22 +78,22 @@ Snow settles on your windows, and you can roll snowballs into a snowman.<br>
 ## GitHub activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AetherStudiosWorld/AetherWorld/output/stats-dark.svg">
-  <img src="https://raw.githubusercontent.com/AetherStudiosWorld/AetherWorld/output/stats-light.svg" alt="GitHub stats" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Khakimov-Studios/Khakimov-Studios/output/stats-dark.svg">
+  <img src="https://raw.githubusercontent.com/Khakimov-Studios/Khakimov-Studios/output/stats-light.svg" alt="GitHub stats" width="49%">
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AetherStudiosWorld/AetherWorld/output/languages-dark.svg">
-  <img src="https://raw.githubusercontent.com/AetherStudiosWorld/AetherWorld/output/languages-light.svg" alt="Most used languages" width="49%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=AetherStudiosWorld&card_width=880&card_height=200&border_radius=16&background=1F1E1D&border=3A3936&stroke=3A3936&ring=D97757&fire=D97757&currStreakNum=F0EEE6&sideNums=F0EEE6&currStreakLabel=D97757&sideLabels=B7B3A8&dates=7D7A72">
-  <img src="https://streak-stats.demolab.com?user=AetherStudiosWorld&card_width=880&card_height=200&border_radius=16&background=FAF9F5&border=E3DFD3&stroke=E3DFD3&ring=C96442&fire=C96442&currStreakNum=1F1E1D&sideNums=1F1E1D&currStreakLabel=C96442&sideLabels=5E5D59&dates=A8A59B" alt="Contribution streak" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Khakimov-Studios/Khakimov-Studios/output/languages-dark.svg">
+  <img src="https://raw.githubusercontent.com/Khakimov-Studios/Khakimov-Studios/output/languages-light.svg" alt="Most used languages" width="49%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AetherStudiosWorld/AetherWorld/output/snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/AetherStudiosWorld/AetherWorld/output/snake-light.svg" alt="A snake eating my contribution graph" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Khakimov-Studios&card_width=880&card_height=200&border_radius=16&background=1F1E1D&border=3A3936&stroke=3A3936&ring=D97757&fire=D97757&currStreakNum=F0EEE6&sideNums=F0EEE6&currStreakLabel=D97757&sideLabels=B7B3A8&dates=7D7A72">
+  <img src="https://streak-stats.demolab.com?user=Khakimov-Studios&card_width=880&card_height=200&border_radius=16&background=FAF9F5&border=E3DFD3&stroke=E3DFD3&ring=C96442&fire=C96442&currStreakNum=1F1E1D&sideNums=1F1E1D&currStreakLabel=C96442&sideLabels=5E5D59&dates=A8A59B" alt="Contribution streak" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Khakimov-Studios/Khakimov-Studios/output/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/Khakimov-Studios/Khakimov-Studios/output/snake-light.svg" alt="A snake eating my contribution graph" width="100%">
 </picture>
 
 </div>

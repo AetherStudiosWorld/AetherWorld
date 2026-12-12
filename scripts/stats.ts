@@ -8,7 +8,7 @@
 //   bun scripts/stats.ts --data api.json     draw from a saved API response
 import { assertFits, escapeXml, FONTS, MODES, PALETTES, textWidth, writeSvg, type Palette } from "./theme.ts";
 
-const USER = process.env.GITHUB_USER ?? "AetherStudiosWorld";
+const USER = process.env.GITHUB_USER ?? "Khakimov-Studios";
 
 export const QUERY = `query($login: String!) {
   user(login: $login) {

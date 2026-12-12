@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "aether-world",
+      "name": "khakimov-studios",
       "devDependencies": {
         "@types/bun": "1.4.5",
       },
