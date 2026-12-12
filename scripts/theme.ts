@@ -61,6 +61,7 @@ export const FONT = "'JBM ExtraBold', 'JetBrains Mono', ui-monospace, Menlo, Con
 export const fontStyle = `<style>
 @font-face { font-family: 'JBM ExtraBold'; font-weight: 800; src: url(data:font/woff2;base64,${fontData}) format('woff2'); }
 text { font-family: ${FONT}; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>`;
 
 /** Width of a line of text in px. Exact: every JetBrains Mono character is 0.6 em wide. */
